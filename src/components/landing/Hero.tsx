@@ -25,16 +25,19 @@ function RollingWord({ word, offset }: { readonly word: string; readonly offset:
       {Array.from(word).map((letter, index) => {
         const delay = { transitionDelay: `${String((offset + index) * 25)}ms` };
         return (
-          <span key={index} className="relative inline-block h-[1.1em] overflow-hidden">
+          <span
+            key={index}
+            className="relative inline-block h-[1.3em] -mb-[0.18em] overflow-hidden align-baseline"
+          >
             <span
               style={delay}
-              className={`block bg-gradient-to-b from-white via-white to-white/50 bg-clip-text text-transparent group-hover:-translate-y-full ${easing}`}
+              className={`block h-full bg-gradient-to-b from-white via-white to-white/60 bg-clip-text text-transparent group-hover:-translate-y-full ${easing}`}
             >
               {letter}
             </span>
             <span
               style={delay}
-              className={`absolute left-0 top-0 block translate-y-full text-cyan-400 group-hover:translate-y-0 ${easing}`}
+              className={`absolute left-0 top-0 block h-full translate-y-full text-cyan-400 group-hover:translate-y-0 ${easing}`}
             >
               {letter}
             </span>
@@ -66,9 +69,10 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="fade-bottom-95 relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-hidden pt-32 md:pt-20"
     >
-      {/* Hero Curtain (7-column architectural backdrop from Selo) */}
+      {/* Hero Curtain (7-column architectural backdrop with deep cyan/teal glow) */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
-        <div className="absolute left-1/2 top-[-10%] h-[80%] w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.10),rgba(24,24,27,0.20)_50%,transparent_80%)]" />
+        <div className="absolute left-1/2 top-[-12%] h-[85%] w-[125%] -translate-x-1/2 bg-[radial-gradient(ellipse_85%_65%_at_50%_0%,rgba(6,182,212,0.36),rgba(14,116,144,0.22)_42%,rgba(8,47,73,0.12)_68%,transparent_90%)]" />
+        <div className="absolute left-1/2 top-[8%] h-72 w-[42rem] -translate-x-1/2 rounded-full bg-cyan-500/20 blur-[140px]" />
         <div className="grain absolute inset-0 opacity-20 mix-blend-overlay" />
       </div>
       <div
@@ -78,12 +82,12 @@ export function Hero() {
         {columns.map((column, index) => (
           <div
             key={index}
-            className={`column-in relative h-full border-white/5 ${
+            className={`column-in relative h-full border-cyan-400/10 ${
               column.mobile ? "" : "hidden md:block"
             } ${column.edge} ${column.delay}`}
           >
             <div
-              className={`absolute bottom-0 left-0 right-0 border-t border-white/10 bg-black shadow-[0_-20px_60px_-10px_rgba(0,0,0,0.8)] ${column.height}`}
+              className={`absolute bottom-0 left-0 right-0 border-t border-cyan-300/20 bg-black shadow-[0_-20px_60px_-10px_rgba(6,182,212,0.16)] ${column.height}`}
             />
           </div>
         ))}
@@ -107,7 +111,7 @@ export function Hero() {
 
         <h1
           id="hero-title"
-          className="enter group mb-8 cursor-default font-manrope text-6xl font-medium leading-[1.1] tracking-tighter [animation-delay:1s] md:text-8xl"
+          className="enter group mb-8 cursor-default font-manrope text-6xl font-medium leading-[1.15] tracking-tighter [animation-delay:1s] md:text-8xl"
         >
           <span className="sr-only">Refuel 0-gas wallets with proof.</span>
           <span aria-hidden="true" className="flex flex-wrap justify-center gap-x-[0.25em] gap-y-2">

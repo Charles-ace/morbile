@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
+import { MorbileLogo } from "./MorbileLogo";
 import { ROUTER_ADDRESS, TUSD8_ADDRESS, addressUrl } from "@/lib/chain";
 
 function backToTop(): void {
@@ -15,9 +16,12 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-7xl px-6">
         <div className="mb-16 grid gap-12 lg:grid-cols-12">
           <div className="flex flex-col lg:col-span-5">
-            <p className="mb-3 font-manrope text-5xl font-medium tracking-tighter text-white">
-              Morbile<span className="text-cyan-400">.</span>
-            </p>
+            <div className="mb-4 flex items-center gap-3">
+              <MorbileLogo className="size-10" />
+              <p className="font-manrope text-5xl font-medium tracking-tighter text-white">
+                Morbile<span className="text-cyan-400">.</span>
+              </p>
+            </div>
             <p className="max-w-sm font-sans text-sm leading-relaxed text-zinc-400">
               Permissionless gasless tUSD8 to tQDAY refueling for ordinary EOAs and AI agent wallets on Aevum Testnet (Chain 44005).
             </p>
