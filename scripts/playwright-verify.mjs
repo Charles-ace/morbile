@@ -54,15 +54,14 @@ async function runViewport(browser, name, viewport, doTx) {
   if (doTx) {
     // Step 2: Seed 0.40 tUSD8
     await page.getByRole('button', { name: /Seed Demo Wallet/i }).click();
-    await page.waitForSelector('text=Sign EIP-3009 & Refuel', { timeout: 30000 }).catch(() => {});
-    await page.waitForSelector('button:has-text("Refuel (0.40 tUSD8")', { timeout: 30000 });
-    await page.waitForTimeout(500);
+    await page.waitForSelector('text=Seeded 0.40 tUSD8 (0 tQDAY still held).', { timeout: 30000 });
+    await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(SHOTS_DIR, `${name}-03-seeded.png`) });
 
     // Step 3: Refuel
     await page.getByRole('button', { name: /Refuel \(0\.40 tUSD8/i }).click();
     await page.waitForSelector('text=Your wallet now holds', { timeout: 35000 });
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(SHOTS_DIR, `${name}-04-refueled.png`) });
 
     const links = await page.locator('a[href*="explorer-test.qday.info/tx/"]').evaluateAll(els => els.map(e => e.href));

@@ -1,18 +1,18 @@
-import { Checks } from "@/components/landing/Checks";
 import { ClosingCta } from "@/components/landing/ClosingCta";
+import { EvidenceSection } from "@/components/landing/EvidenceSection";
 import { Hero } from "@/components/landing/Hero";
-import { HowItWorks } from "@/components/landing/HowItWorks";
-import { Proof } from "@/components/landing/Proof";
-import { ReleaseGate } from "@/components/landing/ReleaseGate";
+import { InvariantsSection } from "@/components/landing/InvariantsSection";
+import { MechanismSection } from "@/components/landing/MechanismSection";
+import { NeighboursSection } from "@/components/landing/NeighboursSection";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <ReleaseGate />
-      <HowItWorks />
-      <Checks />
-      <Proof />
+      <NeighboursSection />
+      <MechanismSection />
+      <InvariantsSection />
+      <EvidenceSection />
       <ClosingCta />
     </>
   );
