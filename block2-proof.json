@@ -1,0 +1,56 @@
+{
+  "chainId": 44005,
+  "tusd8": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "solver": "0x56504017868470e9F67F4ff47f1D8D6574431834",
+  "user": "0x44b8121A1EdFF34439f8415E8715801CeDE48685",
+  "reverts": {
+    "E1_underpay": {
+      "tx": "0x362b563a5c11afce112043604877992dbbcb81f5dc1e80ec8825218d6cd93674",
+      "status": "reverted",
+      "explorerUrl": "https://explorer-test.qday.info/tx/0x362b563a5c11afce112043604877992dbbcb81f5dc1e80ec8825218d6cd93674"
+    },
+    "E2_replay": {
+      "tx": "0x7eb11d899cfc3ebb71f9a79164ce2f85f7cbf029753a27373200bb00f0962c19",
+      "status": "reverted",
+      "explorerUrl": "https://explorer-test.qday.info/tx/0x7eb11d899cfc3ebb71f9a79164ce2f85f7cbf029753a27373200bb00f0962c19"
+    },
+    "E3_expired": {
+      "tx": "0x84a5755a6184bafa32220d4d844d0a48949dfa964b5318b33af9fddff5ece565",
+      "status": "reverted",
+      "explorerUrl": "https://explorer-test.qday.info/tx/0x84a5755a6184bafa32220d4d844d0a48949dfa964b5318b33af9fddff5ece565"
+    },
+    "E4_tampered": {
+      "tx": "0x46453b0affea655f8341e7f7e77089aeee6ff4d3fae2beaa531ff22948002f93",
+      "status": "reverted",
+      "explorerUrl": "https://explorer-test.qday.info/tx/0x46453b0affea655f8341e7f7e77089aeee6ff4d3fae2beaa531ff22948002f93"
+    },
+    "E5_exceedsMaxIn": {
+      "tx": "0xe5c4641500f41bb00c84e31bb2ee044febe6eb27f43b10e26cf034f438fa54ef",
+      "status": "reverted",
+      "explorerUrl": "https://explorer-test.qday.info/tx/0xe5c4641500f41bb00c84e31bb2ee044febe6eb27f43b10e26cf034f438fa54ef"
+    }
+  },
+  "routerAddress": "0x519bd42d109bc963383d6e25a9005d73a589c132",
+  "deployTx": "0x1f4f5e5227d2e0797bbe148de23f2a3e14bceefcba2babfca7d3a4a7ef19a480",
+  "verification": {
+    "status": 200,
+    "response": "{\"message\":\"Smart-contract verification started\"}",
+    "is_verified": true,
+    "explorerUrl": "https://explorer-test.qday.info/address/0x519bd42d109bc963383d6e25a9005d73a589c132?tab=contract"
+  },
+  "topupUserTx": "0x46da7519bb13752f91d921c7ba51800aadbaede3061ae5a6f110b7238cb046fc",
+  "firstProof": {
+    "tx": "0x2d46ffc5f42b790384899aa5364fda04f58e6397d585718acd173dd850a22717",
+    "status": "success",
+    "explorerUrl": "https://explorer-test.qday.info/tx/0x2d46ffc5f42b790384899aa5364fda04f58e6397d585718acd173dd850a22717",
+    "userTqdayBefore": "0",
+    "userTqdayAfter": "0.02",
+    "userTusd8After": "0.12",
+    "tusd8In": "0.40",
+    "tqdayDelivered": "0.02"
+  },
+  "e6_routerZeroBalance": {
+    "tQDAY": "0",
+    "tUSD8": "0"
+  }
+}
