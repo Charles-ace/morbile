@@ -1,0 +1,101 @@
+@keyframes fade-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes column-reveal {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+  }
+}
+
+@keyframes beam-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dots-move {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 24px 24px;
+  }
+}
+
+.enter {
+  animation: fade-slide-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.enter-row {
+  animation: fade-slide-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.column-in {
+  animation: column-reveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  will-change: clip-path;
+}
+
+/* Scroll reveal system: elements wait until IntersectionObserver adds .in-view */
+:root[data-motion="on"] .in-view-gate:not(.in-view),
+:root[data-motion="on"] .in-view-gate:not(.in-view) * {
+  animation-play-state: paused;
+}
+
+:root[data-motion="on"] .reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+:root[data-motion="on"] .reveal-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.beam {
+  animation: beam-spin 3s linear infinite;
+}
+
+.drift-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.55) 1px, transparent 1px);
+  background-size: 12px 12px;
+  animation: dots-move 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  :root[data-motion="on"] .reveal-up {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

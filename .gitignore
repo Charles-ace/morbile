@@ -2,5 +2,9 @@ node_modules/
 .wallet.json
 .env
 .env.*
+!.env.example
 *.log
 scratch/
+.next/
+.vercel/
+
