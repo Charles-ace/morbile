@@ -1,0 +1,193 @@
+{
+  "compilerVersion": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+  "standardInput": {
+    "language": "Solidity",
+    "sources": {
+      "contracts/RefuelRouter.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\ninterface ITUSD8 {\n    function receiveWithAuthorization(\n        address from,\n        address to,\n        uint256 value,\n        uint256 validAfter,\n        uint256 validBefore,\n        bytes32 nonce,\n        uint8 v,\n        bytes32 r,\n        bytes32 s\n    ) external;\n\n    function transfer(address to, uint256 value) external returns (bool);\n    function balanceOf(address account) external view returns (uint256);\n}\n\n/**\n * @title RefuelRouter\n * @notice Permissionless, immutable router that atomically swaps an EIP-3009\n *         tUSD8 authorization from an EOA with 0 gas for native tQDAY.\n *         No owner, no admin, no upgrade path, no pause switch.\n */\ncontract RefuelRouter {\n    address public immutable TUSD8;\n    uint256 public constant MAX_IN = 1_000_000; // 1.000000 tUSD8 (6 decimals)\n\n    uint256 private _locked = 1;\n\n    error UnderDelivered();\n    error ExceedsMaxIn();\n    error ZeroAmount();\n    error ZeroAddress();\n    error TransferFailed();\n    error NativeTransferFailed();\n    error Reentrancy();\n\n    event Refueled(\n        address indexed user,\n        address indexed solver,\n        uint256 tusd8In,\n        uint256 tqdayDelivered,\n        bytes32 nonce\n    );\n\n    modifier nonReentrant() {\n        if (_locked != 1) revert Reentrancy();\n        _locked = 2;\n        _;\n        _locked = 1;\n    }\n\n    constructor(address _tusd8) {\n        if (_tusd8 == address(0)) revert ZeroAddress();\n        TUSD8 = _tusd8;\n    }\n\n    function refuel(\n        address user,\n        uint256 tusd8In,\n        uint256 minTqdayOut,\n        uint256 validAfter,\n        uint256 validBefore,\n        bytes32 salt,\n        uint8 v,\n        bytes32 r,\n        bytes32 s\n    ) external payable nonReentrant {\n        if (user == address(0)) revert ZeroAddress();\n        if (minTqdayOut == 0 || msg.value < minTqdayOut) revert UnderDelivered();\n        if (tusd8In == 0) revert ZeroAmount();\n        if (tusd8In > MAX_IN) revert ExceedsMaxIn();\n\n        bytes32 nonce = keccak256(\n            abi.encode(\n                block.chainid,\n                address(this),\n                user,\n                tusd8In,\n                minTqdayOut,\n                salt\n            )\n        );\n\n        ITUSD8(TUSD8).receiveWithAuthorization(\n            user,\n            address(this),\n            tusd8In,\n            validAfter,\n            validBefore,\n            nonce,\n            v,\n            r,\n            s\n        );\n\n        bool okToken = ITUSD8(TUSD8).transfer(msg.sender, tusd8In);\n        if (!okToken) revert TransferFailed();\n\n        (bool okNative, ) = payable(user).call{value: msg.value}(\"\");\n        if (!okNative) revert NativeTransferFailed();\n\n        emit Refueled(user, msg.sender, tusd8In, msg.value, nonce);\n    }\n}\n"
+      }
+    },
+    "settings": {
+      "evmVersion": "shanghai",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "*": [
+            "abi",
+            "evm.bytecode.object",
+            "evm.deployedBytecode.object"
+          ]
+        }
+      }
+    }
+  },
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_tusd8",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "ExceedsMaxIn",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NativeTransferFailed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "Reentrancy",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TransferFailed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnderDelivered",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAddress",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAmount",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "solver",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "tusd8In",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "tqdayDelivered",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "nonce",
+          "type": "bytes32"
+        }
+      ],
+      "name": "Refueled",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_IN",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "TUSD8",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "tusd8In",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "minTqdayOut",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "validAfter",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "validBefore",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "salt",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint8",
+          "name": "v",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "r",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "s",
+          "type": "bytes32"
+        }
+      ],
+      "name": "refuel",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x60a060405260015f55348015610013575f80fd5b5060405161059e38038061059e8339810160408190526100329161006a565b6001600160a01b0381166100595760405163d92e233d60e01b815260040160405180910390fd5b6001600160a01b0316608052610097565b5f6020828403121561007a575f80fd5b81516001600160a01b0381168114610090575f80fd5b9392505050565b6080516104e26100bc5f395f8181604801528181610228015261029d01526104e25ff3fe608060405260043610610033575f3560e01c8063108de6fa146100375780632ce5450b146100875780636a2a7cc81461009c575b5f80fd5b348015610042575f80fd5b5061006a7f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b0390911681526020015b60405180910390f35b61009a6100953660046103ff565b6100c0565b005b3480156100a7575f80fd5b506100b2620f424081565b60405190815260200161007e565b5f546001146100e25760405163558a1e0360e11b815260040160405180910390fd5b60025f556001600160a01b03891661010d5760405163d92e233d60e01b815260040160405180910390fd5b86158061011957508634105b1561013757604051632766a41960e21b815260040160405180910390fd5b875f0361015757604051631f2a200560e01b815260040160405180910390fd5b620f424088111561017b5760405163411ae3b560e11b815260040160405180910390fd5b6040805146602082015230918101919091526001600160a01b038a1660608201526080810189905260a0810188905260c081018590525f9060e00160408051808303601f190181529082905280516020909101206377aadf6360e11b82526001600160a01b038c81166004840152306024840152604483018c9052606483018a90526084830189905260a4830182905260ff871660c484015260e4830186905261010483018590529092507f0000000000000000000000000000000000000000000000000000000000000000169063ef55bec690610124015f604051808303815f87803b15801561026a575f80fd5b505af115801561027c573d5f803e3d5ffd5b505060405163a9059cbb60e01b8152336004820152602481018c90525f92507f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316915063a9059cbb906044016020604051808303815f875af11580156102ec573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906103109190610486565b905080610330576040516312171d8360e31b815260040160405180910390fd5b5f8b6001600160a01b0316346040515f6040518083038185875af1925050503d805f8114610379576040519150601f19603f3d011682016040523d82523d5f602084013e61037e565b606091505b50509050806103a057604051633d2cec6f60e21b815260040160405180910390fd5b604080518c815234602082015290810184905233906001600160a01b038e16907f4a7bf1d9fffa3db2d147563dd6308d0b79cb892fecdb7519c63370df8aae47d49060600160405180910390a3505060015f5550505050505050505050565b5f805f805f805f805f6101208a8c031215610418575f80fd5b89356001600160a01b038116811461042e575f80fd5b985060208a0135975060408a0135965060608a0135955060808a0135945060a08a0135935060c08a013560ff81168114610466575f80fd5b8093505060e08a013591506101008a013590509295985092959850929598565b5f60208284031215610496575f80fd5b815180151581146104a5575f80fd5b939250505056fea2646970667358221220e44fe16cef7edbfc2c81eaddfb3094093f0b8ed5ce582be9bc9c722f1164926f64736f6c63430008180033",
+  "deployedBytecode": "0x608060405260043610610033575f3560e01c8063108de6fa146100375780632ce5450b146100875780636a2a7cc81461009c575b5f80fd5b348015610042575f80fd5b5061006a7f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b0390911681526020015b60405180910390f35b61009a6100953660046103ff565b6100c0565b005b3480156100a7575f80fd5b506100b2620f424081565b60405190815260200161007e565b5f546001146100e25760405163558a1e0360e11b815260040160405180910390fd5b60025f556001600160a01b03891661010d5760405163d92e233d60e01b815260040160405180910390fd5b86158061011957508634105b1561013757604051632766a41960e21b815260040160405180910390fd5b875f0361015757604051631f2a200560e01b815260040160405180910390fd5b620f424088111561017b5760405163411ae3b560e11b815260040160405180910390fd5b6040805146602082015230918101919091526001600160a01b038a1660608201526080810189905260a0810188905260c081018590525f9060e00160408051808303601f190181529082905280516020909101206377aadf6360e11b82526001600160a01b038c81166004840152306024840152604483018c9052606483018a90526084830189905260a4830182905260ff871660c484015260e4830186905261010483018590529092507f0000000000000000000000000000000000000000000000000000000000000000169063ef55bec690610124015f604051808303815f87803b15801561026a575f80fd5b505af115801561027c573d5f803e3d5ffd5b505060405163a9059cbb60e01b8152336004820152602481018c90525f92507f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316915063a9059cbb906044016020604051808303815f875af11580156102ec573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906103109190610486565b905080610330576040516312171d8360e31b815260040160405180910390fd5b5f8b6001600160a01b0316346040515f6040518083038185875af1925050503d805f8114610379576040519150601f19603f3d011682016040523d82523d5f602084013e61037e565b606091505b50509050806103a057604051633d2cec6f60e21b815260040160405180910390fd5b604080518c815234602082015290810184905233906001600160a01b038e16907f4a7bf1d9fffa3db2d147563dd6308d0b79cb892fecdb7519c63370df8aae47d49060600160405180910390a3505060015f5550505050505050505050565b5f805f805f805f805f6101208a8c031215610418575f80fd5b89356001600160a01b038116811461042e575f80fd5b985060208a0135975060408a0135965060608a0135955060808a0135945060a08a0135935060c08a013560ff81168114610466575f80fd5b8093505060e08a013591506101008a013590509295985092959850929598565b5f60208284031215610496575f80fd5b815180151581146104a5575f80fd5b939250505056fea2646970667358221220e44fe16cef7edbfc2c81eaddfb3094093f0b8ed5ce582be9bc9c722f1164926f64736f6c63430008180033"
+}
