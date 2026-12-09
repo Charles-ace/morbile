@@ -1,7 +1,17 @@
 import { NextResponse } from "next/server";
-import { isAddress, isHex, keccak256, parseEther, toHex, type Address, type Hex } from "viem";
 import {
-  getPublicClient,
+  decodeErrorResult,
+  encodeFunctionData,
+  isAddress,
+  isHex,
+  keccak256,
+  parseEther,
+  toHex,
+  type Address,
+  type Hex,
+} from "viem";
+import {
+  AEVUM_RPC_URL,
   QUOTE_MIN_TQDAY_OUT,
   QUOTE_TUSD8_IN,
   ROUTER_ADDRESS,
@@ -36,11 +46,11 @@ const CAPTURED_REVERTS = {
 
 type CheatMode = keyof typeof CAPTURED_REVERTS;
 
-function extractRevertReason(err: unknown): string {
-  if (!err || typeof err !== "object") return "Execution reverted";
-  const e = err as { shortMessage?: string; details?: string; message?: string };
-  return e.shortMessage || e.details || e.message || "Execution reverted";
-}
+const decodeAbi = [
+  ...routerAbi,
+  { type: "error", name: "Error", inputs: [{ name: "message", type: "string" }] },
+  { type: "error", name: "Panic", inputs: [{ name: "code", type: "uint256" }] },
+] as const;
 
 export async function POST(req: Request) {
   try {
@@ -53,9 +63,7 @@ export async function POST(req: Request) {
     }
 
     const meta = CAPTURED_REVERTS[mode];
-    const publicClient = getPublicClient();
 
-    // Use real user payload if provided, otherwise use deterministic probe args
     const hasPayload =
       payload &&
       isAddress(payload.user) &&
@@ -70,7 +78,9 @@ export async function POST(req: Request) {
     const tusd8In = hasPayload ? BigInt(payload.tusd8In) : QUOTE_TUSD8_IN;
     const minOut = hasPayload ? BigInt(payload.minTqdayOut) : QUOTE_MIN_TQDAY_OUT;
     const validAfter = hasPayload ? BigInt(payload.validAfter) : 0n;
-    const validBefore = hasPayload ? BigInt(payload.validBefore) : BigInt(Math.floor(Date.now() / 1000) + 900);
+    const validBefore = hasPayload
+      ? BigInt(payload.validBefore)
+      : BigInt(Math.floor(Date.now() / 1000) + 900);
     const salt: Hex = hasPayload ? payload.salt : keccak256(toHex("cheat-probe"));
     const v: number = hasPayload ? payload.v : 27;
     const r: Hex = hasPayload ? payload.r : keccak256(toHex("cheat-r"));
@@ -81,31 +91,64 @@ export async function POST(req: Request) {
     let callValidBefore = validBefore;
 
     if (mode === "underpay") {
-      // Solver sends 0.01 tQDAY when user signed minTqdayOut = 0.02 tQDAY
       callValue = parseEther("0.01");
     } else if (mode === "expired") {
-      callValidBefore = 1n; // timestamp 1 (long expired)
+      callValidBefore = 1n;
     } else if (mode === "tampered") {
-      // Solver tries lowering minTqdayOut to 0.01 without user re-signing
       callMinOut = parseEther("0.01");
       callValue = parseEther("0.01");
     }
 
-    let revertReason = "Did not revert (unexpected)";
-    let reverted = false;
+    const calldata = encodeFunctionData({
+      abi: routerAbi,
+      functionName: "refuel",
+      args: [user, tusd8In, callMinOut, validAfter, callValidBefore, salt, v, r, s],
+    });
 
-    try {
-      await publicClient.simulateContract({
-        address: ROUTER_ADDRESS,
-        abi: routerAbi,
-        functionName: "refuel",
-        args: [user, tusd8In, callMinOut, validAfter, callValidBefore, salt, v, r, s],
-        value: callValue,
-        account: "0x56504017868470e9F67F4ff47f1D8D6574431834",
+    const rpcRes = (await fetch(AEVUM_RPC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "eth_call",
+        params: [
+          {
+            from: "0x56504017868470e9F67F4ff47f1D8D6574431834",
+            to: ROUTER_ADDRESS,
+            data: calldata,
+            value: "0x" + callValue.toString(16),
+          },
+          "latest",
+        ],
+      }),
+    }).then((res) => res.json())) as {
+      result?: string;
+      error?: { message?: string; data?: string };
+    };
+
+    if (!rpcRes.error) {
+      return NextResponse.json({
+        tag: "REAL ON-CHAIN REVERT",
+        mode,
+        check: meta.check,
+        label: meta.label,
+        reverted: false,
+        revertReason: "Did not revert (unexpected)",
+        capturedTxHash: meta.capturedTxHash,
+        capturedExplorerUrl: txUrl(meta.capturedTxHash),
       });
-    } catch (simErr) {
-      reverted = true;
-      revertReason = extractRevertReason(simErr);
+    }
+
+    let revertReason = rpcRes.error.message || "Execution reverted";
+    const hexData = rpcRes.error.data;
+    if (typeof hexData === "string" && hexData.startsWith("0x") && hexData.length >= 10) {
+      try {
+        const decoded = decodeErrorResult({ abi: decodeAbi, data: hexData as Hex });
+        revertReason = `${decoded.errorName}(${(decoded.args || []).map(String).join(", ")})`;
+      } catch {
+        revertReason = `${revertReason} (${hexData})`;
+      }
     }
 
     return NextResponse.json({
@@ -113,7 +156,7 @@ export async function POST(req: Request) {
       mode,
       check: meta.check,
       label: meta.label,
-      reverted,
+      reverted: true,
       revertReason,
       capturedTxHash: meta.capturedTxHash,
       capturedExplorerUrl: txUrl(meta.capturedTxHash),

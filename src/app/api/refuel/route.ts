@@ -10,7 +10,7 @@ import {
   routerAbi,
   txUrl,
 } from "@/lib/chain";
-import { checkRefuelPolicy, recordRefuel } from "@/lib/policy";
+import { checkAndRecordRefuel } from "@/lib/policy";
 
 export const dynamic = "force-dynamic";
 
@@ -51,7 +51,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const policy = checkRefuelPolicy(user);
+    const policy = await checkAndRecordRefuel(user);
     if (!policy.ok) {
       return NextResponse.json({ error: policy.reason, tag: "SERVER POLICY" }, { status: 429 });
     }
@@ -118,8 +118,6 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
-
-    recordRefuel(user);
 
     return NextResponse.json({
       tag: "REAL",

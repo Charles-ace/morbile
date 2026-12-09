@@ -1,7 +1,271 @@
 {
-  "totalVerifiedContracts": 545,
-  "matchedContractsCount": 50,
+  "totalVerifiedContracts": 575,
+  "matchedContractsCount": 59,
   "matches": [
+    {
+      "address": "0xAa02AC45865E70052Ba9D96448d2839006438792",
+      "name": "BillPaymaster",
+      "compiler": "v0.8.30+commit.73712a01",
+      "readMethods": [
+        "MAX_COST_PER_OP",
+        "SIGNER",
+        "eip712Domain",
+        "entryPoint",
+        "owner",
+        "pendingOwner",
+        "sponsorHash"
+      ],
+      "writeMethods": [
+        "acceptOwnership",
+        "addStake",
+        "deposit",
+        "postOp",
+        "renounceOwnership",
+        "transferOwnership",
+        "unlockStake",
+        "validatePaymasterUserOp",
+        "withdraw",
+        "withdrawStake"
+      ],
+      "matchedKeywords": [
+        "sponsor",
+        "paymaster",
+        "entrypoint"
+      ]
+    },
+    {
+      "address": "0x9C4258F5C3a90901E629f264B631c322e2B1CDdc",
+      "name": "BillAccount",
+      "compiler": "v0.8.30+commit.73712a01",
+      "readMethods": [
+        "eip712Domain",
+        "entryPoint",
+        "getNonce",
+        "getNonce",
+        "isPasskey",
+        "isValidSignature",
+        "keyIdOf",
+        "passkey",
+        "passkeyCount",
+        "supportsExecutionMode"
+      ],
+      "writeMethods": [
+        "addPasskey",
+        "execute",
+        "initialize",
+        "removePasskey",
+        "validateUserOp"
+      ],
+      "matchedKeywords": [
+        "entrypoint"
+      ]
+    },
+    {
+      "address": "0x01c3e20dd144aCAde095048BfcA6e57C8Da17954",
+      "name": "Lifeboat",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "BOND_BPS",
+        "MAX_OFFER",
+        "MAX_PRICE_SATS",
+        "MAX_RELAY_LAG",
+        "MAX_RESERVED",
+        "MIN_BOND",
+        "MIN_OFFER",
+        "MIN_PRICE_SATS",
+        "PAY_WINDOW",
+        "bondFor",
+        "claimGrace",
+        "minConfirmations",
+        "offer",
+        "offerByScript",
+        "offerCount",
+        "offerNonce",
+        "relay",
+        "reservation",
+        "reserveNonce",
+        "reserved",
+        "token",
+        "usedPayments",
+        "windowOf"
+      ],
+      "writeMethods": [
+        "cancelOffer",
+        "claim",
+        "createOffer",
+        "createOfferWithAuthorization",
+        "expire",
+        "reserve",
+        "reserveWithAuthorization"
+      ],
+      "matchedKeywords": [
+        "relay"
+      ]
+    },
+    {
+      "address": "0x7311208D068DB4ca61946E120C047D65508a1feA",
+      "name": "BtcRelay",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "MAX_BATCH",
+        "MAX_FUTURE_DRIFT",
+        "blockAt",
+        "checkpointHash",
+        "checkpointHeight",
+        "confirmations",
+        "testnet",
+        "tip",
+        "tipHeight",
+        "verifyTx"
+      ],
+      "writeMethods": [
+        "submitHeaders"
+      ],
+      "matchedKeywords": [
+        "relay"
+      ]
+    },
+    {
+      "address": "0x2C81CC43c49fc8C150E82f015408b5bf4d019D68",
+      "name": "ScopedAccountFactory",
+      "compiler": "v0.8.28+commit.7893614a",
+      "readMethods": [
+        "entryPoint",
+        "getAddress",
+        "settlement",
+        "token"
+      ],
+      "writeMethods": [
+        "createAccount"
+      ],
+      "matchedKeywords": [
+        "entrypoint"
+      ]
+    },
+    {
+      "address": "0x024F685603fC93dbd2206879127B789231748EeD",
+      "name": "Lifeboat",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "BOND_BPS",
+        "MAX_OFFER",
+        "MAX_PRICE_SATS",
+        "MAX_RELAY_LAG",
+        "MAX_RESERVED",
+        "MIN_BOND",
+        "MIN_OFFER",
+        "MIN_PRICE_SATS",
+        "PAY_WINDOW",
+        "bondFor",
+        "claimGrace",
+        "minConfirmations",
+        "offer",
+        "offerByScript",
+        "offerCount",
+        "offerNonce",
+        "relay",
+        "reservation",
+        "reserveNonce",
+        "reserved",
+        "token",
+        "usedPayments",
+        "windowOf"
+      ],
+      "writeMethods": [
+        "cancelOffer",
+        "claim",
+        "createOffer",
+        "createOfferWithAuthorization",
+        "expire",
+        "reserve",
+        "reserveWithAuthorization"
+      ],
+      "matchedKeywords": [
+        "relay"
+      ]
+    },
+    {
+      "address": "0xA8e04358Fcb14ECfE292f772A9e31F5189a905Fd",
+      "name": "BtcRelay",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "MAX_BATCH",
+        "MAX_FUTURE_DRIFT",
+        "blockAt",
+        "checkpointHash",
+        "checkpointHeight",
+        "confirmations",
+        "testnet",
+        "tip",
+        "tipHeight",
+        "verifyTx"
+      ],
+      "writeMethods": [
+        "submitHeaders"
+      ],
+      "matchedKeywords": [
+        "relay"
+      ]
+    },
+    {
+      "address": "0x89B73619781bcf965C932fee7EFd8454aF271bB7",
+      "name": "JobSettlement",
+      "compiler": "v0.8.28+commit.7893614a",
+      "readMethods": [
+        "MAX_ATTEMPTS_LIMIT",
+        "MAX_SEGMENTS",
+        "acceptanceDigest",
+        "amendDigest",
+        "amendNonceUsed",
+        "domainSeparator",
+        "eip712Domain",
+        "fundingNonceUsed",
+        "getAccounting",
+        "getJob",
+        "getSegment",
+        "mandateDigest",
+        "quoteDigest",
+        "registry",
+        "releaseDigest",
+        "resultDigest",
+        "token",
+        "totalLiabilities"
+      ],
+      "writeMethods": [
+        "amendWithAllowance",
+        "amendWithAuthorization",
+        "assign",
+        "cancel",
+        "closeCompleted",
+        "expireAssignment",
+        "expireJob",
+        "fundWithAllowance",
+        "fundWithAuthorization",
+        "fundWithPermit",
+        "ownerAccept",
+        "release",
+        "revoke",
+        "settle"
+      ],
+      "matchedKeywords": [
+        "permit"
+      ]
+    },
+    {
+      "address": "0x519bD42D109BC963383d6e25A9005d73a589C132",
+      "name": "RefuelRouter",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "MAX_IN",
+        "TUSD8"
+      ],
+      "writeMethods": [
+        "refuel"
+      ],
+      "matchedKeywords": [
+        "refuel"
+      ]
+    },
     {
       "address": "0xAe158d9600F2F1e0e5599Eb31aA17027186986dc",
       "name": "TeamAccount",
@@ -2483,7 +2747,13 @@
     }
   ],
   "searchHits": {
-    "refuel": [],
+    "refuel": [
+      {
+        "type": "contract",
+        "name": "RefuelRouter",
+        "address": "0x519bD42D109BC963383d6e25A9005d73a589C132"
+      }
+    ],
     "paymaster": [],
     "topup": [],
     "sponsor": [],
@@ -2501,6 +2771,953 @@
     ]
   },
   "allContracts": [
+    {
+      "address": "0x481f813BE3B6c08A73a09757bBC84d9c773A5bC6",
+      "name": "VestingVault",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "MAX_PERIOD",
+        "MAX_RELEASES",
+        "agentTeam",
+        "allowlist",
+        "capRemaining",
+        "claimable",
+        "getTeam",
+        "memberCount",
+        "memberList",
+        "nextRelease",
+        "releases",
+        "schedule",
+        "spendable",
+        "teamCount",
+        "token",
+        "vestedAmount",
+        "vestedAt"
+      ],
+      "writeMethods": [
+        "acceptTeamAdmin",
+        "addMember",
+        "agentPay",
+        "claim",
+        "claimFor",
+        "createTeam",
+        "freezeAgent",
+        "fundTeam",
+        "ownerWithdraw",
+        "pauseMember",
+        "pauseTeam",
+        "revokeAgent",
+        "revokeMember",
+        "setAllowlist",
+        "setCap",
+        "setMinClaim",
+        "setNotifyThreshold",
+        "setSelfClaimOnly",
+        "transferTeamAdmin",
+        "unfreezeAgent",
+        "unpauseMember",
+        "unpauseTeam",
+        "updateMember",
+        "withdrawUnallocated"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x578caD8b205a9d7C005A5b881146D7205fd172B6",
+      "name": "SovereignFactory",
+      "compiler": "v0.8.28+commit.7893614a",
+      "readMethods": [
+        "OPEN_TYPEHASH",
+        "circleCount",
+        "circles",
+        "circlesOf",
+        "eip712Domain",
+        "implementation",
+        "isCircle",
+        "nonces",
+        "token"
+      ],
+      "writeMethods": [
+        "createCircle",
+        "createCircleWithSig"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x26D8c7630A20838a3f004EE892DFeA0051CEa209",
+      "name": "SovereignCircle",
+      "compiler": "v0.8.28+commit.7893614a",
+      "readMethods": [
+        "APPROVE_TYPEHASH",
+        "BID_TYPEHASH",
+        "CANCEL_PAYEE_TYPEHASH",
+        "LEAVE_TYPEHASH",
+        "MANDATE_TYPEHASH",
+        "MAX_DISCOUNT_CAP_BPS",
+        "MAX_FEE_BPS",
+        "MAX_MEMBERS",
+        "MAX_NAME_BYTES",
+        "MIN_PAYEE_DELAY",
+        "ORDER_TYPEHASH",
+        "PAYEE_TYPEHASH",
+        "REVOKE_MANDATE_TYPEHASH",
+        "REVOKE_TYPEHASH",
+        "approved",
+        "canCollect",
+        "claimable",
+        "currentRound",
+        "eip712Domain",
+        "feeBps",
+        "getRound",
+        "graceLength",
+        "hasWon",
+        "initialized",
+        "isEligible",
+        "isMember",
+        "isStalled",
+        "joinBy",
+        "joinNonce",
+        "leftCount",
+        "mandateOf",
+        "maxDiscount",
+        "maxDiscountBps",
+        "memberCount",
+        "members",
+        "name",
+        "nonces",
+        "onTimeRounds",
+        "organiser",
+        "paid",
+        "paidIn",
+        "paidOut",
+        "payNonce",
+        "payeeDelay",
+        "payeeOf",
+        "pendingPayeeOf",
+        "phase",
+        "quorumBps",
+        "quorumNeeded",
+        "quotePayout",
+        "refundBase",
+        "refundPool",
+        "refunded",
+        "roundLength",
+        "security",
+        "securityBps",
+        "share",
+        "size",
+        "standingOrderOf",
+        "token",
+        "totalClaimable",
+        "totalSecurity",
+        "withdrawable"
+      ],
+      "writeMethods": [
+        "agentBid",
+        "approveRelease",
+        "approveReleaseWithSig",
+        "bid",
+        "bidWithSig",
+        "cancelPayeeChange",
+        "cancelPayeeChangeWithSig",
+        "cancelUnfilled",
+        "closeAuction",
+        "collect",
+        "dissolve",
+        "initialize",
+        "join",
+        "joinWithAuthorization",
+        "leave",
+        "leaveWithSig",
+        "pay",
+        "payWithAuthorization",
+        "release",
+        "requestPayeeChange",
+        "requestPayeeChangeWithSig",
+        "revokeBidMandate",
+        "revokeBidMandateWithSig",
+        "revokeStandingOrder",
+        "revokeStandingOrderWithSig",
+        "setBidMandateWithSig",
+        "setStandingOrder",
+        "setStandingOrderWithSig",
+        "withdrawFor"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0xAFda5F1dd2fD797bE0b101756267Fa826CA410b2",
+      "name": "SplitPot",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "MAX_DURATION",
+        "MAX_SEATS",
+        "MAX_TITLE_BYTES",
+        "MIN_DURATION",
+        "MIN_SEATS",
+        "getPayers",
+        "getPot",
+        "hasPaid",
+        "hasRefunded",
+        "potCount",
+        "stateOf",
+        "token",
+        "totalHeld"
+      ],
+      "writeMethods": [
+        "createPot",
+        "pay",
+        "refund"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x3C64BEb096DE184E72130a4bFc0ddb9302A64337",
+      "name": "AgentBudget",
+      "compiler": "v0.8.28+commit.7893614a",
+      "readMethods": [
+        "paid",
+        "sessions",
+        "token"
+      ],
+      "writeMethods": [
+        "open",
+        "pay",
+        "revoke"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x82b5F19A746Fd598E3BE75B8Ed15Cc9C09877573",
+      "name": "Invoices",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "MAX_MEMO",
+        "boat",
+        "createNonce",
+        "invoice",
+        "invoiceCount",
+        "token"
+      ],
+      "writeMethods": [
+        "claimAndSettle",
+        "create",
+        "createWithAuthorization",
+        "settle"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0xAa02AC45865E70052Ba9D96448d2839006438792",
+      "name": "BillPaymaster",
+      "compiler": "v0.8.30+commit.73712a01",
+      "readMethods": [
+        "MAX_COST_PER_OP",
+        "SIGNER",
+        "eip712Domain",
+        "entryPoint",
+        "owner",
+        "pendingOwner",
+        "sponsorHash"
+      ],
+      "writeMethods": [
+        "acceptOwnership",
+        "addStake",
+        "deposit",
+        "postOp",
+        "renounceOwnership",
+        "transferOwnership",
+        "unlockStake",
+        "validatePaymasterUserOp",
+        "withdraw",
+        "withdrawStake"
+      ],
+      "matchedKeywords": [
+        "sponsor",
+        "paymaster",
+        "entrypoint"
+      ]
+    },
+    {
+      "address": "0x9C4258F5C3a90901E629f264B631c322e2B1CDdc",
+      "name": "BillAccount",
+      "compiler": "v0.8.30+commit.73712a01",
+      "readMethods": [
+        "eip712Domain",
+        "entryPoint",
+        "getNonce",
+        "getNonce",
+        "isPasskey",
+        "isValidSignature",
+        "keyIdOf",
+        "passkey",
+        "passkeyCount",
+        "supportsExecutionMode"
+      ],
+      "writeMethods": [
+        "addPasskey",
+        "execute",
+        "initialize",
+        "removePasskey",
+        "validateUserOp"
+      ],
+      "matchedKeywords": [
+        "entrypoint"
+      ]
+    },
+    {
+      "address": "0x2b79d634F523ec211356DEf8740aA433ea37E8F5",
+      "name": "BillAccountFactory",
+      "compiler": "v0.8.30+commit.73712a01",
+      "readMethods": [
+        "IMPLEMENTATION",
+        "getAddress"
+      ],
+      "writeMethods": [
+        "createAccount"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x4Cea343c72A3e48B18d165c337e5691CcF3d3e3D",
+      "name": "CardHolds",
+      "compiler": "v0.8.30+commit.73712a01",
+      "readMethods": [
+        "ADMIN_TRANSFER_DELAY",
+        "ALLOWANCES",
+        "DEFAULT_ADMIN_ROLE",
+        "MAX_HELD_PER_ACCOUNT_CEILING",
+        "MAX_HELD_TOTAL_CEILING",
+        "MAX_HOLD_LIFE",
+        "MAX_ITEM_CEILING",
+        "MAX_SETTLED_PER_DAY_CEILING",
+        "MIN_HOLD_LIFE",
+        "PAUSER_ROLE",
+        "REFUNDER_ROLE",
+        "REFUND_WINDOW",
+        "RESERVE",
+        "SETTLEMENT",
+        "SETTLER_ROLE",
+        "TOKEN",
+        "defaultAdmin",
+        "defaultAdminDelay",
+        "defaultAdminDelayIncreaseWait",
+        "getRoleAdmin",
+        "hasRole",
+        "heldOf",
+        "holds",
+        "intakePaused",
+        "limits",
+        "owed",
+        "owedPaid",
+        "owedRefunded",
+        "owner",
+        "pendingDefaultAdmin",
+        "pendingDefaultAdminDelay",
+        "refUsed",
+        "settlePaused",
+        "settledOn",
+        "supportsInterface",
+        "totalHeld"
+      ],
+      "writeMethods": [
+        "acceptDefaultAdminTransfer",
+        "beginDefaultAdminTransfer",
+        "cancelDefaultAdminTransfer",
+        "capture",
+        "changeDefaultAdminDelay",
+        "clearOwed",
+        "grantRole",
+        "hold",
+        "pauseIntake",
+        "pauseSettle",
+        "payOwed",
+        "recordOwed",
+        "refundCaptured",
+        "refundPaidOwed",
+        "release",
+        "releaseExpired",
+        "renounceRole",
+        "revokeRole",
+        "rollbackDefaultAdminDelay",
+        "setLimits",
+        "sweepExcess",
+        "unpauseIntake",
+        "unpauseSettle"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0xEA870E9982597E6313A85513aa51fB9Fa79dB276",
+      "name": "BillEscrow",
+      "compiler": "v0.8.30+commit.73712a01",
+      "readMethods": [
+        "ADMIN_TRANSFER_DELAY",
+        "ALLOWANCES",
+        "DEFAULT_ADMIN_ROLE",
+        "FULFILLER_ROLE",
+        "MAX_DELIVER_WINDOW",
+        "MAX_HELD_PER_ACCOUNT_CEILING",
+        "MAX_HELD_TOTAL_CEILING",
+        "MAX_ITEM_CEILING",
+        "MAX_SETTLED_PER_DAY_CEILING",
+        "MIN_DELIVER_WINDOW",
+        "ORDER_TYPEHASH",
+        "PAUSER_ROLE",
+        "QUOTER_ROLE",
+        "REFUNDER_ROLE",
+        "REFUND_WINDOW",
+        "RESERVE",
+        "SETTLEMENT",
+        "TOKEN",
+        "defaultAdmin",
+        "defaultAdminDelay",
+        "defaultAdminDelayIncreaseWait",
+        "eip712Domain",
+        "getRoleAdmin",
+        "hasRole",
+        "hashOrder",
+        "heldOf",
+        "intakePaused",
+        "limits",
+        "liveOrderOfLink",
+        "orders",
+        "owner",
+        "pendingDefaultAdmin",
+        "pendingDefaultAdminDelay",
+        "refundByOf",
+        "refundRefUsed",
+        "settlePaused",
+        "settledOn",
+        "supportsInterface",
+        "totalHeld"
+      ],
+      "writeMethods": [
+        "acceptDefaultAdminTransfer",
+        "beginDefaultAdminTransfer",
+        "cancelDefaultAdminTransfer",
+        "changeDefaultAdminDelay",
+        "fundBySender",
+        "fundFromAllowance",
+        "fundWithAuthorization",
+        "grantRole",
+        "pauseIntake",
+        "pauseSettle",
+        "refund",
+        "refundDelivered",
+        "refundExpired",
+        "release",
+        "renounceRole",
+        "revokeRole",
+        "rollbackDefaultAdminDelay",
+        "setLimits",
+        "sweepExcess",
+        "unpauseIntake",
+        "unpauseSettle"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0xC6ad828b818b79f2F6082FE723B65e5059FA8f17",
+      "name": "Allowances",
+      "compiler": "v0.8.30+commit.73712a01",
+      "readMethods": [
+        "ALLOWANCE_TYPEHASH",
+        "DAY",
+        "ESCROW",
+        "HOLDS",
+        "HOLD_TYPEHASH",
+        "PAY_BILL_TYPEHASH",
+        "REVOKE_TYPEHASH",
+        "THIRTY_DAYS",
+        "TOKEN",
+        "WEEK",
+        "accountOf",
+        "allowances",
+        "available",
+        "eip712Domain",
+        "hashAllowance",
+        "hashHold",
+        "hashPayBill",
+        "hashRevoke",
+        "recipientLeaf",
+        "requiredApproval",
+        "skipped",
+        "spends",
+        "spentIn"
+      ],
+      "writeMethods": [
+        "approve",
+        "approveWithSig",
+        "cancelGrant",
+        "closeEnded",
+        "credit",
+        "holdWithSig",
+        "payBillWithSig",
+        "revoke",
+        "revokeAsSpender",
+        "skipPeriod"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x57F110deCeD4d065D453f9B84C049A12c7D1bA99",
+      "name": "Purser",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "boat",
+        "identity",
+        "mandate",
+        "owner",
+        "payoutAllowed",
+        "posted",
+        "room",
+        "token"
+      ],
+      "writeMethods": [
+        "addPayouts",
+        "cancel",
+        "grant",
+        "post",
+        "postAsAgent",
+        "removePayouts",
+        "revoke",
+        "withdraw"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x01c3e20dd144aCAde095048BfcA6e57C8Da17954",
+      "name": "Lifeboat",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "BOND_BPS",
+        "MAX_OFFER",
+        "MAX_PRICE_SATS",
+        "MAX_RELAY_LAG",
+        "MAX_RESERVED",
+        "MIN_BOND",
+        "MIN_OFFER",
+        "MIN_PRICE_SATS",
+        "PAY_WINDOW",
+        "bondFor",
+        "claimGrace",
+        "minConfirmations",
+        "offer",
+        "offerByScript",
+        "offerCount",
+        "offerNonce",
+        "relay",
+        "reservation",
+        "reserveNonce",
+        "reserved",
+        "token",
+        "usedPayments",
+        "windowOf"
+      ],
+      "writeMethods": [
+        "cancelOffer",
+        "claim",
+        "createOffer",
+        "createOfferWithAuthorization",
+        "expire",
+        "reserve",
+        "reserveWithAuthorization"
+      ],
+      "matchedKeywords": [
+        "relay"
+      ]
+    },
+    {
+      "address": "0x7311208D068DB4ca61946E120C047D65508a1feA",
+      "name": "BtcRelay",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "MAX_BATCH",
+        "MAX_FUTURE_DRIFT",
+        "blockAt",
+        "checkpointHash",
+        "checkpointHeight",
+        "confirmations",
+        "testnet",
+        "tip",
+        "tipHeight",
+        "verifyTx"
+      ],
+      "writeMethods": [
+        "submitHeaders"
+      ],
+      "matchedKeywords": [
+        "relay"
+      ]
+    },
+    {
+      "address": "0xfcC7B2d75489E6108a25FCBc633B0CDd23c66914",
+      "name": "ZeroLockSplit",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "MAX_FEE_BPS",
+        "MAX_PLEDGES",
+        "agentIdOf",
+        "agentMetadataURI",
+        "authorizationNonce",
+        "isPledgeRevoked",
+        "isRevoked",
+        "isSettled",
+        "nextAgentId",
+        "poolId",
+        "receiptOf",
+        "token"
+      ],
+      "writeMethods": [
+        "deactivateAgent",
+        "registerAgent",
+        "revokePledge",
+        "settlePool"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x8f7a71894915ce01dA23005B2bF85Df128d952Ed",
+      "name": "PotFactory",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "allPots",
+        "isPot",
+        "potCount",
+        "potsOf",
+        "token"
+      ],
+      "writeMethods": [
+        "createPot"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x2C81CC43c49fc8C150E82f015408b5bf4d019D68",
+      "name": "ScopedAccountFactory",
+      "compiler": "v0.8.28+commit.7893614a",
+      "readMethods": [
+        "entryPoint",
+        "getAddress",
+        "settlement",
+        "token"
+      ],
+      "writeMethods": [
+        "createAccount"
+      ],
+      "matchedKeywords": [
+        "entrypoint"
+      ]
+    },
+    {
+      "address": "0xe4F5b8e902Baa4511D4C1A36Fcd4f64Bd48E1b58",
+      "name": "IdentityRegistryUpgradeable",
+      "compiler": "v0.8.28+commit.7893614a",
+      "readMethods": [
+        "UPGRADE_INTERFACE_VERSION",
+        "balanceOf",
+        "eip712Domain",
+        "getAgentWallet",
+        "getApproved",
+        "getMetadata",
+        "getVersion",
+        "isApprovedForAll",
+        "isAuthorizedOrOwner",
+        "name",
+        "owner",
+        "ownerOf",
+        "proxiableUUID",
+        "supportsInterface",
+        "symbol",
+        "tokenURI"
+      ],
+      "writeMethods": [
+        "approve",
+        "initialize",
+        "register",
+        "register",
+        "register",
+        "renounceOwnership",
+        "safeTransferFrom",
+        "safeTransferFrom",
+        "setAgentURI",
+        "setAgentWallet",
+        "setApprovalForAll",
+        "setMetadata",
+        "transferFrom",
+        "transferOwnership",
+        "unsetAgentWallet",
+        "upgradeToAndCall"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x6F3dd02e51215940489e1978700d6821ba925eCB",
+      "name": "Erc8004Bootstrap",
+      "compiler": "v0.8.28+commit.7893614a",
+      "readMethods": [
+        "UPGRADE_INTERFACE_VERSION",
+        "owner",
+        "proxiableUUID"
+      ],
+      "writeMethods": [
+        "initialize",
+        "renounceOwnership",
+        "transferOwnership",
+        "upgradeToAndCall"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x6c1659cfA3e2522340af7D614c278041B61ae548",
+      "name": "ReputationRegistryUpgradeable",
+      "compiler": "v0.8.28+commit.7893614a",
+      "readMethods": [
+        "UPGRADE_INTERFACE_VERSION",
+        "getClients",
+        "getIdentityRegistry",
+        "getLastIndex",
+        "getResponseCount",
+        "getSummary",
+        "getVersion",
+        "owner",
+        "proxiableUUID",
+        "readAllFeedback",
+        "readFeedback"
+      ],
+      "writeMethods": [
+        "appendResponse",
+        "giveFeedback",
+        "initialize",
+        "renounceOwnership",
+        "revokeFeedback",
+        "transferOwnership",
+        "upgradeToAndCall"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x7e1214629095525534Df02a45FEb9eF9Ad9e5445",
+      "name": "Purser",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "boat",
+        "identity",
+        "mandate",
+        "owner",
+        "payoutAllowed",
+        "posted",
+        "room",
+        "token"
+      ],
+      "writeMethods": [
+        "addPayouts",
+        "cancel",
+        "grant",
+        "post",
+        "postAsAgent",
+        "removePayouts",
+        "revoke",
+        "withdraw"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x024F685603fC93dbd2206879127B789231748EeD",
+      "name": "Lifeboat",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "BOND_BPS",
+        "MAX_OFFER",
+        "MAX_PRICE_SATS",
+        "MAX_RELAY_LAG",
+        "MAX_RESERVED",
+        "MIN_BOND",
+        "MIN_OFFER",
+        "MIN_PRICE_SATS",
+        "PAY_WINDOW",
+        "bondFor",
+        "claimGrace",
+        "minConfirmations",
+        "offer",
+        "offerByScript",
+        "offerCount",
+        "offerNonce",
+        "relay",
+        "reservation",
+        "reserveNonce",
+        "reserved",
+        "token",
+        "usedPayments",
+        "windowOf"
+      ],
+      "writeMethods": [
+        "cancelOffer",
+        "claim",
+        "createOffer",
+        "createOfferWithAuthorization",
+        "expire",
+        "reserve",
+        "reserveWithAuthorization"
+      ],
+      "matchedKeywords": [
+        "relay"
+      ]
+    },
+    {
+      "address": "0xA8e04358Fcb14ECfE292f772A9e31F5189a905Fd",
+      "name": "BtcRelay",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "MAX_BATCH",
+        "MAX_FUTURE_DRIFT",
+        "blockAt",
+        "checkpointHash",
+        "checkpointHeight",
+        "confirmations",
+        "testnet",
+        "tip",
+        "tipHeight",
+        "verifyTx"
+      ],
+      "writeMethods": [
+        "submitHeaders"
+      ],
+      "matchedKeywords": [
+        "relay"
+      ]
+    },
+    {
+      "address": "0xf60CE58649D7eE4591e361661C904819043e885a",
+      "name": "ZeroLockSplit",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "MAX_PLEDGES",
+        "agentIdOf",
+        "agentURI",
+        "authorizationNonce",
+        "isRevoked",
+        "isSettled",
+        "nextAgentId",
+        "poolId",
+        "settlementOf",
+        "token"
+      ],
+      "writeMethods": [
+        "registerAgent",
+        "revokePledge",
+        "settlePool"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x89B73619781bcf965C932fee7EFd8454aF271bB7",
+      "name": "JobSettlement",
+      "compiler": "v0.8.28+commit.7893614a",
+      "readMethods": [
+        "MAX_ATTEMPTS_LIMIT",
+        "MAX_SEGMENTS",
+        "acceptanceDigest",
+        "amendDigest",
+        "amendNonceUsed",
+        "domainSeparator",
+        "eip712Domain",
+        "fundingNonceUsed",
+        "getAccounting",
+        "getJob",
+        "getSegment",
+        "mandateDigest",
+        "quoteDigest",
+        "registry",
+        "releaseDigest",
+        "resultDigest",
+        "token",
+        "totalLiabilities"
+      ],
+      "writeMethods": [
+        "amendWithAllowance",
+        "amendWithAuthorization",
+        "assign",
+        "cancel",
+        "closeCompleted",
+        "expireAssignment",
+        "expireJob",
+        "fundWithAllowance",
+        "fundWithAuthorization",
+        "fundWithPermit",
+        "ownerAccept",
+        "release",
+        "revoke",
+        "settle"
+      ],
+      "matchedKeywords": [
+        "permit"
+      ]
+    },
+    {
+      "address": "0x91B2bC113fdCED6B0DCC91a3734D1302d1Eb3714",
+      "name": "ProviderRegistry",
+      "compiler": "v0.8.28+commit.7893614a",
+      "readMethods": [
+        "PAYOUT_CONSENT_TYPEHASH",
+        "eip712Domain",
+        "getProvider",
+        "payoutConsentDigest"
+      ],
+      "writeMethods": [
+        "linkIdentity",
+        "register",
+        "setActive",
+        "update"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0x519bD42D109BC963383d6e25A9005d73a589C132",
+      "name": "RefuelRouter",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [
+        "MAX_IN",
+        "TUSD8"
+      ],
+      "writeMethods": [
+        "refuel"
+      ],
+      "matchedKeywords": [
+        "refuel"
+      ]
+    },
+    {
+      "address": "0x16871f50fc07D0eb66e98Ee3B42f2270Eb3174Ea",
+      "name": "ReturnReceipt",
+      "compiler": "v0.8.30+commit.73712a01",
+      "readMethods": [
+        "AEVUM_CHAIN_ID",
+        "receipts",
+        "recordedRefunds",
+        "token"
+      ],
+      "writeMethods": [
+        "pay",
+        "refund"
+      ],
+      "matchedKeywords": []
+    },
+    {
+      "address": "0xCd35981D87029cc1820aB945418bE59e9005D438",
+      "name": "ProbeReceiver",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "readMethods": [],
+      "writeMethods": [
+        "forwardNative",
+        "testReceiveBytes",
+        "testReceiveVRS",
+        "testTransferBytes",
+        "testTransferVRS"
+      ],
+      "matchedKeywords": []
+    },
     {
       "address": "0xDb0bCf8559f5F86F116d6039749A9C44ef2758F0",
       "name": "Subscriptions",

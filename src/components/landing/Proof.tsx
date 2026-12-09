@@ -27,7 +27,7 @@ const slides = [
     glow: "from-emerald-500/5",
     statement: "Delivered atomically to the signer in the same transaction.",
     detail:
-      "Fixed 20:1 quote confirmed against RingiPaymaster.tokenPerNative (20000000). Covers 100+ EOA transactions.",
+      "Fixed 20:1 quote confirmed against RingiPaymaster.tokenPerNative (20000000). Covers ~441 tUSD8 transfers (45,283 gas @ 1.000000007 gwei).",
     txId: AGENT_TX,
     tag: "AGENT SCRIPT",
   },
@@ -141,9 +141,9 @@ export function Proof() {
               <div className="relative z-10">
                 <MessageSquare className="mb-4 size-7 text-zinc-600" />
                 <h3 className="mb-6 font-sans text-sm leading-relaxed text-gray-300">
-                  Gate 1 sweep inspected{" "}
-                  <span className="font-mono text-white">545 verified contracts</span> on Aevum
-                  Blockscout and confirmed zero existing tUSD8 to tQDAY refuel routers.
+                  Contract sweep inspected{" "}
+                  <span className="font-mono text-white">575 verified contracts</span> on Aevum
+                  Blockscout (Dec 9, 2026) and found none swapping tUSD8 for native tQDAY.
                 </h3>
               </div>
               <div className="relative z-10 mt-auto flex flex-wrap items-center gap-x-5 gap-y-2">

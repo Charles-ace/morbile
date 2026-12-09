@@ -1,0 +1,154 @@
+{
+  "checkedAt": "2026-12-09T20:05:58.607Z",
+  "ghResults": {
+    "tUSD8 tQDAY": {
+      "total_count": 1,
+      "items": [
+        {
+          "full_name": "rozetkaaaa/aevum-payflow",
+          "url": "https://github.com/rozetkaaaa/aevum-payflow",
+          "description": "Non-custodial tUSD8 Instant Invoice Checkout & Multi-Milestone Escrow with Anti-Hijack EIP-3009 Gasless Settlement ($0 tQDAY) for QDay Aevum (Chain 44005).",
+          "pushed_at": "2026-12-09T13:28:08Z"
+        }
+      ]
+    },
+    "refuel aevum": {
+      "total_count": 0,
+      "items": []
+    },
+    "gas aevum": {
+      "total_count": 1,
+      "items": [
+        {
+          "full_name": "KumailQazi/dukaan-pay-aevum",
+          "url": "https://github.com/KumailQazi/dukaan-pay-aevum",
+          "description": "Verifiable small-shop tUSD8 checkout on QDay Aevum Testnet: merchants sign EIP-712 bills at zero gas, customers see Verified Shop Checkout before paying, and anyone can prove receipts on-chain with no backend.",
+          "pushed_at": "2026-12-01T10:03:45Z"
+        }
+      ]
+    },
+    "EIP-3009 gas": {
+      "total_count": 40,
+      "items": [
+        {
+          "full_name": "gasrescue/gasrescue-contracts",
+          "url": "https://github.com/gasrescue/gasrescue-contracts",
+          "description": "Smart contracts of gasrescue.io: gasless stablecoin transfers and swaps (EIP-3009)",
+          "pushed_at": "2026-11-03T15:00:18Z"
+        },
+        {
+          "full_name": "FandeadAlter/stoa-gasless-agent",
+          "url": "https://github.com/FandeadAlter/stoa-gasless-agent",
+          "description": "Gasless USDG EIP-3009 payment agent for Stoa services on Robinhood Chain",
+          "pushed_at": "2026-12-05T23:40:31Z"
+        },
+        {
+          "full_name": "Ryukein19/stoa-gasless-pay",
+          "url": "https://github.com/Ryukein19/stoa-gasless-pay",
+          "description": "Pay a Stoa agent service gaslessly on Robinhood Chain (x402 + USDG EIP-3009)",
+          "pushed_at": "2026-12-01T07:56:50Z"
+        },
+        {
+          "full_name": "lembang78/stoa-gasless-usdg",
+          "url": "https://github.com/lembang78/stoa-gasless-usdg",
+          "description": "Nomad x Stoa bounty: pay a Stoa agent service gaslessly with USDG (EIP-3009)",
+          "pushed_at": "2026-12-02T19:07:16Z"
+        },
+        {
+          "full_name": "brianFPF186/stoa-gasless-agent",
+          "url": "https://github.com/brianFPF186/stoa-gasless-agent",
+          "description": "Gasless x402 / EIP-3009 payment agent for Stoa agent services on Robinhood Chain",
+          "pushed_at": "2026-12-01T00:03:19Z"
+        },
+        {
+          "full_name": "Darkernity/nomad-stoa-gasless",
+          "url": "https://github.com/Darkernity/nomad-stoa-gasless",
+          "description": "Gasless USDG payment to a Stoa agent service via EIP-3009 — Nomad bounty submission",
+          "pushed_at": "2026-12-07T09:49:34Z"
+        },
+        {
+          "full_name": "chase-manning/hype-fuel",
+          "url": "https://github.com/chase-manning/hype-fuel",
+          "description": "Swap USDC for native HYPE on HyperEVM without holding any gas",
+          "pushed_at": "2026-08-27T15:40:30Z"
+        },
+        {
+          "full_name": "ahnjongara/stoa-gasless-pay",
+          "url": "https://github.com/ahnjongara/stoa-gasless-pay",
+          "description": "Pay a Stoa agent service gaslessly on Robinhood Chain with an EIP-3009 USDG authorization (x402).",
+          "pushed_at": "2026-12-01T04:08:18Z"
+        },
+        {
+          "full_name": "GHEA12/stoa-gasless-usdg-payment",
+          "url": "https://github.com/GHEA12/stoa-gasless-usdg-payment",
+          "description": "Pay a Stoa agent service gaslessly with USDG via x402 / EIP-3009 on Robinhood Chain",
+          "pushed_at": "2026-12-01T04:41:51Z"
+        },
+        {
+          "full_name": "sarjitos/stoa-gasless-agent",
+          "url": "https://github.com/sarjitos/stoa-gasless-agent",
+          "description": "Gasless EIP-3009 USDG payments for Stoa agent services on Robinhood Chain (Stoa x Nomad bounty)",
+          "pushed_at": "2026-12-01T04:44:34Z"
+        }
+      ]
+    },
+    "aevum-starter-kit": {
+      "total_count": 6,
+      "items": [
+        {
+          "full_name": "qday-io/aevum-starter-kit",
+          "url": "https://github.com/qday-io/aevum-starter-kit",
+          "description": "Starter kit for the Aevum Builder Challenge: Foundry contracts, a Next.js app and TypeScript examples for tUSD8 payments on QDay Aevum testnet.",
+          "pushed_at": "2026-11-19T21:07:22Z"
+        },
+        {
+          "full_name": "JohnyKucel/aevum-builder-challenge-qday",
+          "url": "https://github.com/JohnyKucel/aevum-builder-challenge-qday",
+          "description": "Aevum Fund — crowdfunding tUSD8 di Aevum Testnet (QDay Aevum Builder Challenge #1, track Crowdfunding). Based on Aevum Starter Kit (MIT, PQA Labs).",
+          "pushed_at": "2026-12-01T03:19:42Z"
+        },
+        {
+          "full_name": "buahrasa01-hub/aevum-invoices",
+          "url": "https://github.com/buahrasa01-hub/aevum-invoices",
+          "description": "Aevum Invoices — send an invoice, get paid in tUSD8 on Aevum testnet. Aevum Builder Challenge #1. Based on Aevum Starter Kit (MIT, PQA Labs).",
+          "pushed_at": "2026-11-18T13:31:25Z"
+        },
+        {
+          "full_name": "dannytungadi5/agentpay-guard",
+          "url": "https://github.com/dannytungadi5/agentpay-guard",
+          "description": "On-chain spending limits for AI agents that pay invoices. Aevum testnet. Based on Aevum Starter Kit (MIT).",
+          "pushed_at": "2026-11-25T10:07:53Z"
+        },
+        {
+          "full_name": "jamking168/aevum-agentpay",
+          "url": "https://github.com/jamking168/aevum-agentpay",
+          "description": "Spending sessions for AI agents: budget, per-payment cap, expiry, revoke and per-order idempotency enforced on-chain. Built on the Aevum Starter Kit for Aevum Builder Challenge #1.",
+          "pushed_at": "2026-11-27T19:37:14Z"
+        },
+        {
+          "full_name": "M0izz/Stableon",
+          "url": "https://github.com/M0izz/Stableon",
+          "description": "Stableon ProofCrowd  Anti-Rug Milestone Crowdfunding, Autonomous ERC-8004 Contributor Payroll, Post-Quantum Hash-Chain Release Gates & Liquid Revenue-Share Ownership on QDay Aevum (tUSD8) Based on Aevum Starter Kit (MIT, PQA Labs).",
+          "pushed_at": "2026-12-09T11:46:20Z"
+        }
+      ]
+    }
+  },
+  "ghCodeResults": {
+    "tUSD8 tQDAY": {
+      "total_count": null,
+      "message": "Requires authentication",
+      "items": []
+    },
+    "refuel aevum": {
+      "total_count": null,
+      "message": "Requires authentication",
+      "items": []
+    },
+    "44005 receiveWithAuthorization": {
+      "total_count": null,
+      "message": "Requires authentication",
+      "items": []
+    }
+  }
+}

@@ -22,18 +22,30 @@ All on-chain transactions below were executed live on **Aevum Testnet (Chain ID 
 | **E4**: Tampered `minTqdayOut` | `reverted` | `0x46453b0affea655f8341e7f7e77089aeee6ff4d3fae2beaa531ff22948002f93` | [View tx](https://explorer-test.qday.info/tx/0x46453b0affea655f8341e7f7e77089aeee6ff4d3fae2beaa531ff22948002f93) |
 | **E5**: `tusd8In` above `MAX_IN` | `reverted` | `0xe5c4641500f41bb00c84e31bb2ee044febe6eb27f43b10e26cf034f438fa54ef` | [View tx](https://explorer-test.qday.info/tx/0xe5c4641500f41bb00c84e31bb2ee044febe6eb27f43b10e26cf034f438fa54ef) |
 
+## Decoded Revert Reasons (Replayed via `eth_call` at `blockNumber - 1`)
+
+Verified via `node scripts/decode-reverts.mjs` against `https://rpc-test.qday.info`:
+
+| Check | Transaction Hash | Pre-Block | Raw Revert Data | Decoded Revert Reason |
+|---|---|---|---|---|
+| **E1** | `0x362b563a5c11afce112043604877992dbbcb81f5dc1e80ec8825218d6cd93674` | `5261725` | `0x9d9a9064` | `UnderDelivered()` |
+| **E2** | `0x7eb11d899cfc3ebb71f9a79164ce2f85f7cbf029753a27373200bb00f0962c19` | `5261730` | `0x08c379a0...` | `Error(FiatTokenV2: authorization is used or canceled)` |
+| **E3** | `0x84a5755a6184bafa32220d4d844d0a48949dfa964b5318b33af9fddff5ece565` | `5261732` | `0x08c379a0...` | `Error(FiatTokenV2: authorization is expired)` |
+| **E4** | `0x46453b0affea655f8341e7f7e77089aeee6ff4d3fae2beaa531ff22948002f93` | `5261734` | `0x08c379a0...` | `Error(FiatTokenV2: invalid signature)` |
+| **E5** | `0xe5c4641500f41bb00c84e31bb2ee044febe6eb27f43b10e26cf034f438fa54ef` | `5261736` | `0x8235c76a` | `ExceedsMaxIn()` |
+
 ## Browser Judge Path (`/app` Live End-to-End Run)
 
 | Step | Tag | Transaction Hash | Explorer Link |
 |---|---|---|---|
-| Seed `0.50 tUSD8` to browser EOA `0xE48D9094e11868D07e696150CD983a7a3956B531` | `SEEDED` | `0xb72a9f4ab9fd5eb21c0af5d372ae3cd25b700c3dbc3f33b5a6d8e1e7be5afd78` | [View tx](https://explorer-test.qday.info/tx/0xb72a9f4ab9fd5eb21c0af5d372ae3cd25b700c3dbc3f33b5a6d8e1e7be5afd78) |
+| Seed `0.50 tUSD8` (prior build) to `0xE48D9094e11868D07e696150CD983a7a3956B531` | `SEEDED` | `0xb72a9f4ab9fd5eb21c0af5d372ae3cd25b700c3dbc3f33b5a6d8e1e7be5afd78` | [View tx](https://explorer-test.qday.info/tx/0xb72a9f4ab9fd5eb21c0af5d372ae3cd25b700c3dbc3f33b5a6d8e1e7be5afd78) |
 | Browser refuel (`0.40 tUSD8 -> 0.02 tQDAY`, `0 -> 0.02 tQDAY`) | `REAL` | `0xa365537880f56aef4d05b8af273ef837b40521b18b91ad5e133d3e1529aefdf1` | [View tx](https://explorer-test.qday.info/tx/0xa365537880f56aef4d05b8af273ef837b40521b18b91ad5e133d3e1529aefdf1) |
 
 ## Agent Self-Refuel Demo (`scripts/agent-refuel.mjs`)
 
 | Step | Tag | Transaction Hash | Explorer Link |
 |---|---|---|---|
-| Seed `0.50 tUSD8` to `0xa14731b2DD7DA0688B475b9BD1e5Ea787F7209c1` | `SEEDED` | `0x5d53a8cc0beb67d54aa7c55e77d24a8ce0579b3e5bfd6bb317a31c6c029c8a02` | [View tx](https://explorer-test.qday.info/tx/0x5d53a8cc0beb67d54aa7c55e77d24a8ce0579b3e5bfd6bb317a31c6c029c8a02) |
+| Seed `0.50 tUSD8` (prior build) to `0xa14731b2DD7DA0688B475b9BD1e5Ea787F7209c1` | `SEEDED` | `0x5d53a8cc0beb67d54aa7c55e77d24a8ce0579b3e5bfd6bb317a31c6c029c8a02` | [View tx](https://explorer-test.qday.info/tx/0x5d53a8cc0beb67d54aa7c55e77d24a8ce0579b3e5bfd6bb317a31c6c029c8a02) |
 | Agent self-refuel (`0.40 tUSD8 -> 0.02 tQDAY`) | `REAL` | `0x993d667682453765e3b4a9aae6940c8e9045d8e0a99dfc731a145edd09f54dcd` | [View tx](https://explorer-test.qday.info/tx/0x993d667682453765e3b4a9aae6940c8e9045d8e0a99dfc731a145edd09f54dcd) |
 
 ## Gate 1 Probes (G1c & G1d)

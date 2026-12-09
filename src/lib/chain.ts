@@ -19,7 +19,8 @@ export const ROUTER_ADDRESS: Address =
 
 export const QUOTE_TUSD8_IN = parseUnits("0.40", 6); // 400_000
 export const QUOTE_MIN_TQDAY_OUT = parseEther("0.02"); // 20_000_000_000_000_000 wei
-export const SEED_TUSD8_AMOUNT = parseUnits("0.50", 6); // 500_000
+export const SEED_TUSD8_AMOUNT = parseUnits("0.40", 6); // 400_000 (exact quote amount)
+export const SOLVER_FALLBACK_ADDRESS: Address = "0x56504017868470e9F67F4ff47f1D8D6574431834";
 
 export const aevumChain = {
   id: AEVUM_CHAIN_ID,

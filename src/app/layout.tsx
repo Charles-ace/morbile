@@ -22,9 +22,9 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${manrope.variable} ${jetbrainsMono.variable} overflow-x-clip`}
     >
-      <body className="min-h-screen overflow-x-hidden bg-black text-white antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+      <body className="min-h-screen overflow-x-clip bg-black text-white antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-black"
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
         <TopBlur />
         <SiteNav />
         <ScrollRevealProvider>
-          <main id="main" className="relative z-20">
+          <main id="main" className="relative z-20 overflow-x-clip">
             {children}
           </main>
         </ScrollRevealProvider>

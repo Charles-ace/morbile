@@ -23,21 +23,16 @@ function RollingWord({ word, offset }: { readonly word: string; readonly offset:
   return (
     <span className="inline-flex">
       {Array.from(word).map((letter, index) => {
-        const delay = { transitionDelay: `${String((offset + index) * 25)}ms` };
+        const delay = `${String((offset + index) * 25)}ms`;
         return (
           <span
             key={index}
             className="relative inline-block h-[1.3em] -mb-[0.18em] overflow-hidden align-baseline"
           >
             <span
-              style={delay}
-              className={`block h-full bg-gradient-to-b from-white via-white to-white/60 bg-clip-text text-transparent group-hover:-translate-y-full ${easing}`}
-            >
-              {letter}
-            </span>
-            <span
-              style={delay}
-              className={`absolute left-0 top-0 block h-full translate-y-full text-cyan-400 group-hover:translate-y-0 ${easing}`}
+              data-char={letter}
+              style={{ transitionDelay: delay }}
+              className={`relative block h-full bg-gradient-to-b from-white via-white to-white/60 bg-clip-text text-transparent after:absolute after:left-0 after:top-full after:block after:h-full after:text-cyan-400 after:content-[attr(data-char)] group-hover:-translate-y-full ${easing}`}
             >
               {letter}
             </span>
@@ -111,21 +106,26 @@ export function Hero() {
 
         <h1
           id="hero-title"
+          aria-label="Refuel 0-gas wallets with proof."
           className="enter group mb-8 cursor-default font-manrope text-6xl font-medium leading-[1.15] tracking-tighter [animation-delay:1s] md:text-8xl"
         >
-          <span className="sr-only">Refuel 0-gas wallets with proof.</span>
           <span aria-hidden="true" className="flex flex-wrap justify-center gap-x-[0.25em] gap-y-2">
             {leading.map((word) => (
               <span key={word} className={staticWord}>
                 {word}
               </span>
             ))}
+            {" "}
             {rolling.map((word, idx) => (
-              <RollingWord key={word} word={word} offset={idx * 6} />
+              <span key={word} className="inline-flex">
+                <RollingWord word={word} offset={idx * 6} />
+                {idx < rolling.length - 1 ? " " : ""}
+              </span>
             ))}
-            {trailing.map((word) => (
+            {" "}
+            {trailing.map((word, idx) => (
               <span key={word} className={staticWord}>
-                {word}
+                {word}{idx < trailing.length - 1 ? " " : ""}
               </span>
             ))}
           </span>

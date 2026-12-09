@@ -32,7 +32,7 @@ async function main() {
   const agent = privateKeyToAccount(generatePrivateKey());
   console.log('[SCRIPT] Agent EOA:', agent.address);
 
-  // 2. Request 0.50 tUSD8 seed (SEEDED demo float)
+  // 2. Request 0.40 tUSD8 seed (SEEDED demo float)
   const seedRes = await fetch(`${API_URL}/api/seed`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -40,7 +40,7 @@ async function main() {
   });
   const seedData = await seedRes.json();
   if (!seedRes.ok) throw new Error('Seed failed: ' + JSON.stringify(seedData));
-  console.log('[SEEDED] 0.50 tUSD8 tx:', seedData.explorerUrl);
+  console.log('[SEEDED] 0.40 tUSD8 tx:', seedData.explorerUrl);
 
   // 3. Fetch quote
   const quote = await fetch(`${API_URL}/api/quote`).then(r => r.json());

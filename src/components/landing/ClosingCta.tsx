@@ -21,7 +21,7 @@ export function ClosingCta() {
             </span>
           </h2>
           <p className="max-w-md font-sans text-lg leading-relaxed text-zinc-400">
-            Generate a throwaway browser wallet with zero tQDAY, seed 0.50 tUSD8, sign one message,
+            Generate a throwaway browser wallet with zero tQDAY, seed 0.40 tUSD8, sign one message,
             watch real gas arrive on Aevum, and trigger all four cheat reverts.
           </p>
         </div>
@@ -49,7 +49,7 @@ export function ClosingCta() {
                     Step 02
                   </p>
                   <p className="mt-1 font-sans text-sm font-medium text-white">
-                    Seed 0.50 tUSD8
+                    Seed 0.40 tUSD8
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-zinc-950/70 p-4">
