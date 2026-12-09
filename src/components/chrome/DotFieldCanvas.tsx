@@ -19,8 +19,8 @@ function paint(context: CanvasRenderingContext2D, width: number, height: number,
     for (let col = 0; col < width; col += 1) {
       const value = Math.round(255 * intensity(col / width, row / height, t));
       const offset = (row * width + col) * 4;
-      image.data[offset] = Math.round(value * 0.45);
-      image.data[offset + 1] = Math.round(value * 0.88);
+      image.data[offset] = value;
+      image.data[offset + 1] = value;
       image.data[offset + 2] = value;
       image.data[offset + 3] = 255;
     }
@@ -36,17 +36,17 @@ export function DotFieldCanvas() {
     const context = canvas?.getContext("2d") ?? null;
     if (!canvas || !context) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     let last = 0;
 
-    const resize = () => {
+    const resize = (): void => {
       canvas.width = Math.max(1, Math.ceil(window.innerWidth / cell));
       canvas.height = Math.max(1, Math.ceil(window.innerHeight / cell));
       paint(context, canvas.width, canvas.height, performance.now());
     };
 
-    const tick = (now: number) => {
+    const tick = (now: number): void => {
       frame = requestAnimationFrame(tick);
       if (now - last < frameMs) return;
       last = now;
@@ -55,7 +55,7 @@ export function DotFieldCanvas() {
 
     resize();
     window.addEventListener("resize", resize);
-    if (!reduced) {
+    if (!still) {
       frame = requestAnimationFrame(tick);
     }
 
@@ -68,8 +68,7 @@ export function DotFieldCanvas() {
   return (
     <canvas
       ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-30 h-full w-full opacity-[0.14] [image-rendering:pixelated]"
+      className="dot-field-canvas h-full w-full"
     />
   );
 }

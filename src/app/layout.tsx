@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
-import { DotFieldCanvas } from "@/components/chrome/DotFieldCanvas";
+import { DotField } from "@/components/chrome/DotField";
 import { ScrollRevealProvider } from "@/components/chrome/ScrollRevealProvider";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
 import { SiteNav } from "@/components/chrome/SiteNav";
@@ -24,12 +24,20 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
       lang="en"
       className={`${inter.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-black text-white antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+      <body className="min-h-screen overflow-x-hidden bg-black text-white antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-black"
+        >
+          Skip to content
+        </a>
+        <DotField />
         <TopBlur />
-        <DotFieldCanvas />
         <SiteNav />
         <ScrollRevealProvider>
-          <main className="relative z-10">{children}</main>
+          <main id="main" className="relative z-20">
+            {children}
+          </main>
         </ScrollRevealProvider>
         <SiteFooter />
       </body>

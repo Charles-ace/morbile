@@ -1,18 +1,18 @@
-import { ChecksMatrix } from "@/components/landing/ChecksMatrix";
+import { Checks } from "@/components/landing/Checks";
 import { ClosingCta } from "@/components/landing/ClosingCta";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
-import { ProblemSection } from "@/components/landing/ProblemSection";
-import { ProofSection } from "@/components/landing/ProofSection";
+import { Proof } from "@/components/landing/Proof";
+import { ReleaseGate } from "@/components/landing/ReleaseGate";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <ProblemSection />
+      <ReleaseGate />
       <HowItWorks />
-      <ChecksMatrix />
-      <ProofSection />
+      <Checks />
+      <Proof />
       <ClosingCta />
     </>
   );

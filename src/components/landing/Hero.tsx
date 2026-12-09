@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import { BeamLink } from "../ui/BeamLink";
-import { ROUTER_ADDRESS } from "@/lib/chain";
 
 const columns = [
   { height: "h-[75%]", delay: "[animation-delay:0.1s]", edge: "border-r", mobile: false },
@@ -13,8 +12,12 @@ const columns = [
 ] as const;
 
 const staticWord =
-  "inline-flex bg-gradient-to-b from-white via-white to-white/55 bg-clip-text text-transparent opacity-70";
+  "inline-flex bg-gradient-to-b from-white via-white to-white/50 bg-clip-text text-transparent opacity-60";
 const easing = "transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]";
+
+const leading = ["Refuel"] as const;
+const rolling = ["0-gas", "wallets"] as const;
+const trailing = ["with", "proof."] as const;
 
 function RollingWord({ word, offset }: { readonly word: string; readonly offset: number }) {
   return (
@@ -22,10 +25,10 @@ function RollingWord({ word, offset }: { readonly word: string; readonly offset:
       {Array.from(word).map((letter, index) => {
         const delay = { transitionDelay: `${String((offset + index) * 25)}ms` };
         return (
-          <span key={index} className="relative inline-block h-[1.12em] overflow-hidden">
+          <span key={index} className="relative inline-block h-[1.1em] overflow-hidden">
             <span
               style={delay}
-              className={`block bg-gradient-to-b from-white via-white to-white/60 bg-clip-text text-transparent group-hover:-translate-y-full ${easing}`}
+              className={`block bg-gradient-to-b from-white via-white to-white/50 bg-clip-text text-transparent group-hover:-translate-y-full ${easing}`}
             >
               {letter}
             </span>
@@ -42,16 +45,32 @@ function RollingWord({ word, offset }: { readonly word: string; readonly offset:
   );
 }
 
+const marks = ["Aevum", "tUSD8", "EIP-3009", "tQDAY", "Blockscout"] as const;
+
+function MarkRow({ hidden }: { readonly hidden: boolean }) {
+  return (
+    <ul aria-hidden={hidden} className="flex items-center">
+      {marks.map((mark) => (
+        <li key={mark} className="mx-8 flex items-center gap-2">
+          <span className="size-1.5 rounded-full bg-cyan-400/70" />
+          <span className="font-sans text-lg font-medium tracking-tight text-white">{mark}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="fade-bottom-95 relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-hidden pt-28 md:pt-20"
+      className="fade-bottom-95 relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-hidden pt-32 md:pt-20"
     >
+      {/* Hero Curtain (7-column architectural backdrop from Selo) */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
-        <div className="absolute left-1/2 top-[-10%] h-[80%] w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.14),rgba(24,24,27,0.22)_50%,transparent_80%)]" />
+        <div className="absolute left-1/2 top-[-10%] h-[80%] w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.10),rgba(24,24,27,0.20)_50%,transparent_80%)]" />
+        <div className="grain absolute inset-0 opacity-20 mix-blend-overlay" />
       </div>
-
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 grid h-full w-full grid-cols-1 md:grid-cols-7"
@@ -64,20 +83,21 @@ export function Hero() {
             } ${column.edge} ${column.delay}`}
           >
             <div
-              className={`absolute bottom-0 left-0 right-0 border-t border-white/10 bg-black shadow-[0_-20px_60px_-10px_rgba(0,0,0,0.85)] ${column.height}`}
+              className={`absolute bottom-0 left-0 right-0 border-t border-white/10 bg-black shadow-[0_-20px_60px_-10px_rgba(0,0,0,0.8)] ${column.height}`}
             />
           </div>
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto my-20 max-w-5xl px-6 text-center">
+      {/* Centered Hero Copy (zero extra cards) */}
+      <div className="relative z-10 mx-auto my-24 max-w-5xl px-6 text-center">
         <a
-          href="#proof"
-          className="enter edge edge-pill group mb-10 inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-white/10 to-white/0 px-3.5 py-1.5 backdrop-blur-xs transition-transform [animation-delay:0.5s] hover:scale-105"
+          href="#release-gate"
+          className="enter edge edge-pill group mb-10 inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-white/10 to-white/0 px-3 py-1.5 backdrop-blur-xs transition-transform [animation-delay:0.8s] hover:scale-105"
         >
-          <span className="flex size-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.75)] group-hover:animate-pulse" />
-          <span className="font-sans text-xs font-medium tracking-wide text-cyan-100/85 transition-colors group-hover:text-white">
-            Live on Aevum Testnet (Chain 44005) · RefuelRouter Verified
+          <span className="flex size-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.6)] group-hover:animate-pulse" />
+          <span className="font-sans text-xs font-medium tracking-wide text-cyan-100/80 transition-colors group-hover:text-white">
+            Atomic EOA refuel · Live on Aevum Testnet
           </span>
           <ArrowRight
             aria-hidden="true"
@@ -87,51 +107,60 @@ export function Hero() {
 
         <h1
           id="hero-title"
-          className="enter group mb-8 cursor-default font-manrope text-5xl font-medium leading-[1.08] tracking-tighter [animation-delay:0.7s] sm:text-6xl md:text-8xl"
+          className="enter group mb-8 cursor-default font-manrope text-6xl font-medium leading-[1.1] tracking-tighter [animation-delay:1s] md:text-8xl"
         >
-          <span className="sr-only">Gasless tQDAY refuels for ordinary wallets.</span>
+          <span className="sr-only">Refuel 0-gas wallets with proof.</span>
           <span aria-hidden="true" className="flex flex-wrap justify-center gap-x-[0.25em] gap-y-2">
-            <span className={staticWord}>Gasless</span>
-            <RollingWord word="tQDAY" offset={0} />
-            <RollingWord word="refuels" offset={5} />
-            <span className={staticWord}>for</span>
-            <span className={staticWord}>ordinary</span>
-            <span className={staticWord}>wallets.</span>
+            {leading.map((word) => (
+              <span key={word} className={staticWord}>
+                {word}
+              </span>
+            ))}
+            {rolling.map((word, idx) => (
+              <RollingWord key={word} word={word} offset={idx * 6} />
+            ))}
+            {trailing.map((word) => (
+              <span key={word} className={staticWord}>
+                {word}
+              </span>
+            ))}
           </span>
         </h1>
 
-        <p className="enter mx-auto mb-12 max-w-3xl font-manrope text-lg font-medium leading-relaxed tracking-normal text-zinc-400 [animation-delay:0.9s] md:text-2xl">
-          Hold tUSD8 with zero tQDAY? Sign one gasless EIP-3009 message. Anyone can submit it, and{" "}
-          <span className="text-white">RefuelRouter</span> atomically trades your signed tUSD8 for
-          native tQDAY or reverts cleanly if underpaid.
+        <p className="enter mx-auto mb-12 max-w-3xl font-manrope text-xl font-medium leading-relaxed tracking-normal text-gray-400 [animation-delay:1.2s] md:text-2xl">
+          Morbile lets any EOA holding tUSD8 with zero tQDAY sign one gasless EIP-3009 message and
+          receive native gas in a single atomic transaction.
         </p>
 
-        <div className="enter mb-14 flex flex-col items-center justify-center gap-5 [animation-delay:1.1s] sm:flex-row">
-          <BeamLink href="/app">Try 2-Minute Judge Demo</BeamLink>
+        <div className="enter mb-12 flex flex-col items-center justify-center gap-6 [animation-delay:1.4s] md:flex-row">
+          <BeamLink href="/app">Open Refuel Console</BeamLink>
         </div>
 
-        <div className="enter mx-auto mt-16 grid max-w-3xl grid-cols-1 gap-3 text-left [animation-delay:1.25s] sm:grid-cols-3">
-          <div className="edge edge-faint rounded-2xl bg-zinc-950/70 p-4 backdrop-blur-sm">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">Contract</p>
-            <p className="tabular-mono mt-1 truncate font-mono text-xs text-zinc-200">
-              {ROUTER_ADDRESS}
-            </p>
-          </div>
-          <div className="edge edge-faint rounded-2xl bg-zinc-950/70 p-4 backdrop-blur-sm">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-              Fixed Quote
-            </p>
-            <p className="tabular-mono mt-1 font-mono text-xs text-cyan-300">
-              0.40 tUSD8 &rarr; 0.02 tQDAY
-            </p>
-          </div>
-          <div className="edge edge-faint rounded-2xl bg-zinc-950/70 p-4 backdrop-blur-sm">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-              Admin Keys
-            </p>
-            <p className="mt-1 font-mono text-xs text-emerald-300">
-              None · Immutable · Non-Upgradeable
-            </p>
+        <div className="enter mb-20 mt-32 flex flex-col items-center gap-4 [animation-delay:1.6s]">
+          <p className="font-sans text-xs font-medium uppercase tracking-widest text-gray-400">
+            Built on
+          </p>
+          <a
+            href="#proof"
+            className="group inline-flex items-center gap-1 border-b border-transparent pb-0.5 font-sans text-sm text-gray-400 transition-all hover:border-white hover:text-white"
+          >
+            Read the proof
+            <ArrowRight
+              aria-hidden="true"
+              className="size-3.5 transition-transform group-hover:translate-x-1"
+            />
+          </a>
+        </div>
+      </div>
+
+      {/* BuiltOn Marquee */}
+      <div className="enter relative z-20 mx-auto w-full max-w-6xl px-6 pb-12 [animation-delay:1.8s] md:pb-20">
+        <div className="marquee-host fade-sides inline-flex w-full flex-nowrap overflow-hidden opacity-40 grayscale transition-all duration-700 hover:grayscale-0">
+          <div className="marquee flex w-max items-center">
+            <MarkRow hidden={false} />
+            <MarkRow hidden />
+            <MarkRow hidden />
+            <MarkRow hidden />
           </div>
         </div>
       </div>

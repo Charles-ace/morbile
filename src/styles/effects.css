@@ -41,7 +41,7 @@
 .edge-soft {
   --edge: linear-gradient(
     135deg,
-    rgb(255 255 255 / 0.12),
+    rgb(255 255 255 / 0.1),
     rgb(255 255 255 / 0),
     rgb(255 255 255 / 0.1)
   );
@@ -54,6 +54,10 @@
     rgb(255 255 255 / 0),
     rgb(255 255 255 / 0.05)
   );
+}
+
+.edge-dim {
+  --edge: linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0));
 }
 
 .top-blur {
@@ -122,19 +126,51 @@
 }
 
 .dot-grid {
-  background-image: radial-gradient(rgb(255 255 255 / 0.18) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(255 255 255 / 0.2) 1px, transparent 1px);
   background-size: 20px 20px;
-}
-
-.fade-bottom-95 {
-  mask-image: linear-gradient(180deg, transparent, #000 0%, #000 95%, transparent);
 }
 
 .fade-bottom-90 {
   mask-image: linear-gradient(180deg, transparent, #000 0%, #000 90%, transparent);
 }
 
-.tabular-mono {
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum", "zero";
+.fade-bottom-85 {
+  mask-image: linear-gradient(180deg, transparent, #000 0%, #000 85%, transparent);
+}
+
+.fade-bottom-95 {
+  mask-image: linear-gradient(180deg, transparent, #000 0%, #000 95%, transparent);
+}
+
+.fade-sides {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 128px,
+    #000 calc(100% - 128px),
+    transparent 100%
+  );
+}
+
+.phone-shadow {
+  box-shadow:
+    0 5.7px 8.6px rgb(0 0 0 / 0.07),
+    0 13.7px 10.9px rgb(0 0 0 / 0.099),
+    0 25.7px 20.5px rgb(0 0 0 / 0.123),
+    0 45.8px 36.6px rgb(0 0 0 / 0.147),
+    0 85.8px 68.5px rgb(0 0 0 / 0.176),
+    0 205px 163.4px rgb(0 0 0 / 0.246);
+}
+
+.dot-field {
+  mask-image: linear-gradient(to bottom, transparent, #000 0%, #000 80%, transparent);
+}
+
+.dot-field-canvas {
+  mask-image: radial-gradient(circle at center, #000 0.9px, transparent 1.3px);
+  mask-size: 4px 4px;
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }

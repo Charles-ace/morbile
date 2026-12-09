@@ -8,3 +8,6 @@ scratch/
 .next/
 .vercel/
 
+
+.vercel
+.env*
