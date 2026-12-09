@@ -1,0 +1,284 @@
+{
+  "compilerVersion": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+  "standardInput": {
+    "language": "Solidity",
+    "sources": {
+      "ProbeReceiver.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\ninterface ITUSD8 {\n    function receiveWithAuthorization(\n        address from,\n        address to,\n        uint256 value,\n        uint256 validAfter,\n        uint256 validBefore,\n        bytes32 nonce,\n        uint8 v,\n        bytes32 r,\n        bytes32 s\n    ) external;\n\n    function receiveWithAuthorization(\n        address from,\n        address to,\n        uint256 value,\n        uint256 validAfter,\n        uint256 validBefore,\n        bytes32 nonce,\n        bytes calldata signature\n    ) external;\n\n    function transferWithAuthorization(\n        address from,\n        address to,\n        uint256 value,\n        uint256 validAfter,\n        uint256 validBefore,\n        bytes32 nonce,\n        uint8 v,\n        bytes32 r,\n        bytes32 s\n    ) external;\n\n    function transferWithAuthorization(\n        address from,\n        address to,\n        uint256 value,\n        uint256 validAfter,\n        uint256 validBefore,\n        bytes32 nonce,\n        bytes calldata signature\n    ) external;\n\n    function transfer(address to, uint256 value) external returns (bool);\n}\n\ncontract ProbeReceiver {\n    event ReceivedAuth(address indexed from, uint256 value, bytes32 nonce, string mode);\n    event ForwardedNative(address indexed recipient, uint256 amount);\n\n    function testReceiveVRS(\n        address token,\n        address from,\n        uint256 value,\n        uint256 validAfter,\n        uint256 validBefore,\n        bytes32 nonce,\n        uint8 v,\n        bytes32 r,\n        bytes32 s\n    ) external {\n        ITUSD8(token).receiveWithAuthorization(\n            from,\n            address(this),\n            value,\n            validAfter,\n            validBefore,\n            nonce,\n            v,\n            r,\n            s\n        );\n        ITUSD8(token).transfer(msg.sender, value);\n        emit ReceivedAuth(from, value, nonce, \"receive_vrs\");\n    }\n\n    function testReceiveBytes(\n        address token,\n        address from,\n        uint256 value,\n        uint256 validAfter,\n        uint256 validBefore,\n        bytes32 nonce,\n        bytes calldata signature\n    ) external {\n        ITUSD8(token).receiveWithAuthorization(\n            from,\n            address(this),\n            value,\n            validAfter,\n            validBefore,\n            nonce,\n            signature\n        );\n        ITUSD8(token).transfer(msg.sender, value);\n        emit ReceivedAuth(from, value, nonce, \"receive_bytes\");\n    }\n\n    function testTransferVRS(\n        address token,\n        address from,\n        uint256 value,\n        uint256 validAfter,\n        uint256 validBefore,\n        bytes32 nonce,\n        uint8 v,\n        bytes32 r,\n        bytes32 s\n    ) external {\n        ITUSD8(token).transferWithAuthorization(\n            from,\n            address(this),\n            value,\n            validAfter,\n            validBefore,\n            nonce,\n            v,\n            r,\n            s\n        );\n        ITUSD8(token).transfer(msg.sender, value);\n        emit ReceivedAuth(from, value, nonce, \"transfer_vrs\");\n    }\n\n    function testTransferBytes(\n        address token,\n        address from,\n        uint256 value,\n        uint256 validAfter,\n        uint256 validBefore,\n        bytes32 nonce,\n        bytes calldata signature\n    ) external {\n        ITUSD8(token).transferWithAuthorization(\n            from,\n            address(this),\n            value,\n            validAfter,\n            validBefore,\n            nonce,\n            signature\n        );\n        ITUSD8(token).transfer(msg.sender, value);\n        emit ReceivedAuth(from, value, nonce, \"transfer_bytes\");\n    }\n\n    function forwardNative(address payable recipient) external payable {\n        (bool ok, ) = recipient.call{value: msg.value}(\"\");\n        require(ok, \"native forward failed\");\n        emit ForwardedNative(recipient, msg.value);\n    }\n}\n"
+      }
+    },
+    "settings": {
+      "evmVersion": "shanghai",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "*": [
+            "abi",
+            "evm.bytecode.object"
+          ]
+        }
+      }
+    }
+  },
+  "abi": [
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "ForwardedNative",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "value",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "nonce",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "mode",
+          "type": "string"
+        }
+      ],
+      "name": "ReceivedAuth",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address payable",
+          "name": "recipient",
+          "type": "address"
+        }
+      ],
+      "name": "forwardNative",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "value",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "validAfter",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "validBefore",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "nonce",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes",
+          "name": "signature",
+          "type": "bytes"
+        }
+      ],
+      "name": "testReceiveBytes",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "value",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "validAfter",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "validBefore",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "nonce",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint8",
+          "name": "v",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "r",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "s",
+          "type": "bytes32"
+        }
+      ],
+      "name": "testReceiveVRS",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "value",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "validAfter",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "validBefore",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "nonce",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes",
+          "name": "signature",
+          "type": "bytes"
+        }
+      ],
+      "name": "testTransferBytes",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "value",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "validAfter",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "validBefore",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "nonce",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint8",
+          "name": "v",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "r",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "s",
+          "type": "bytes32"
+        }
+      ],
+      "name": "testTransferVRS",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x608060405234801561000f575f80fd5b506109358061001d5f395ff3fe608060405260043610610049575f3560e01c80631ac57d4a1461004d578063226b12481461006e57806362e0fd121461008d5780638474c2b2146100a0578063ce211cc9146100bf575b5f80fd5b348015610058575f80fd5b5061006c6100673660046106ae565b6100de565b005b348015610079575f80fd5b5061006c610088366004610733565b61021d565b61006c61009b3660046107e8565b61035c565b3480156100ab575f80fd5b5061006c6100ba366004610733565b61043e565b3480156100ca575f80fd5b5061006c6100d93660046106ae565b61056a565b6040516377aadf6360e11b81526001600160a01b038a169063ef55bec69061011a908b9030908c908c908c908c908c908c908c9060040161080a565b5f604051808303815f87803b158015610131575f80fd5b505af1158015610143573d5f803e3d5ffd5b505060405163a9059cbb60e01b8152336004820152602481018a90526001600160a01b038c16925063a9059cbb91506044016020604051808303815f875af1158015610191573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906101b5919061085a565b50876001600160a01b03165f805160206108e0833981519152888660405161020a9291909182526020820152606060408201819052600b908201526a726563656976655f76727360a81b608082015260a00190565b60405180910390a2505050505050505050565b60405163cf09299560e01b81526001600160a01b0389169063cf09299590610257908a9030908b908b908b908b908b908b90600401610879565b5f604051808303815f87803b15801561026e575f80fd5b505af1158015610280573d5f803e3d5ffd5b505060405163a9059cbb60e01b8152336004820152602481018990526001600160a01b038b16925063a9059cbb91506044016020604051808303815f875af11580156102ce573d5f803e3d5ffd5b505050506040513d601f19601f820116820180604052508101906102f2919061085a565b50866001600160a01b03165f805160206108e0833981519152878560405161034a9291909182526020820152606060408201819052600e908201526d7472616e736665725f627974657360901b608082015260a00190565b60405180910390a25050505050505050565b5f816001600160a01b0316346040515f6040518083038185875af1925050503d805f81146103a5576040519150601f19603f3d011682016040523d82523d5f602084013e6103aa565b606091505b50509050806103f75760405162461bcd60e51b81526020600482015260156024820152741b985d1a5d9948199bdc9dd85c990819985a5b1959605a1b604482015260640160405180910390fd5b816001600160a01b03167faf2ea93b0ba6781f00cfbd3cf299a00076d4a68629b591c8a1582d94e44e347f3460405161043291815260200190565b60405180910390a25050565b6040516388b7ab6360e01b81526001600160a01b038916906388b7ab6390610478908a9030908b908b908b908b908b908b90600401610879565b5f604051808303815f87803b15801561048f575f80fd5b505af11580156104a1573d5f803e3d5ffd5b505060405163a9059cbb60e01b8152336004820152602481018990526001600160a01b038b16925063a9059cbb91506044016020604051808303815f875af11580156104ef573d5f803e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610513919061085a565b50866001600160a01b03165f805160206108e0833981519152878560405161034a9291909182526020820152606060408201819052600d908201526c726563656976655f627974657360981b608082015260a00190565b6040516371f70b0760e11b81526001600160a01b038a169063e3ee160e906105a6908b9030908c908c908c908c908c908c908c9060040161080a565b5f604051808303815f87803b1580156105bd575f80fd5b505af11580156105cf573d5f803e3d5ffd5b505060405163a9059cbb60e01b8152336004820152602481018a90526001600160a01b038c16925063a9059cbb91506044016020604051808303815f875af115801561061d573d5f803e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610641919061085a565b50876001600160a01b03165f805160206108e0833981519152888660405161020a9291909182526020820152606060408201819052600c908201526b7472616e736665725f76727360a01b608082015260a00190565b6001600160a01b03811681146106ab575f80fd5b50565b5f805f805f805f805f6101208a8c0312156106c7575f80fd5b89356106d281610697565b985060208a01356106e281610697565b975060408a0135965060608a0135955060808a0135945060a08a0135935060c08a013560ff81168114610713575f80fd5b8093505060e08a013591506101008a013590509295985092959850929598565b5f805f805f805f8060e0898b03121561074a575f80fd5b883561075581610697565b9750602089013561076581610697565b965060408901359550606089013594506080890135935060a0890135925060c089013567ffffffffffffffff8082111561079d575f80fd5b818b0191508b601f8301126107b0575f80fd5b8135818111156107be575f80fd5b8c60208285010111156107cf575f80fd5b6020830194508093505050509295985092959890939650565b5f602082840312156107f8575f80fd5b813561080381610697565b9392505050565b6001600160a01b03998a16815297909816602088015260408701959095526060860193909352608085019190915260a084015260ff1660c083015260e08201526101008101919091526101200190565b5f6020828403121561086a575f80fd5b81518015158114610803575f80fd5b5f60018060a01b03808b168352808a166020840152508760408301528660608301528560808301528460a083015260e060c08301528260e08301526101008385828501375f838501820152601f909301601f19169091019091019897505050505050505056fe9b2776286d21651d9053394810d667bd2c7868497fc85fd5d55dfb17a53d5ab2a26469706673582212207e28d8511d0a6bcf97b648b06cc6b2fe9b009a447ca32a277693b307f25a634664736f6c63430008180033"
+}

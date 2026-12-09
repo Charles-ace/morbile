@@ -1,0 +1,50 @@
+{
+  "solver": "0x56504017868470e9F67F4ff47f1D8D6574431834",
+  "user": "0x44b8121A1EdFF34439f8415E8715801CeDE48685",
+  "g1c": {
+    "receiveVRS_0x1901": {
+      "status": "success",
+      "tx": "0xdff5d9872042fcf188d8ded3f627b432bb1035a08fed57bfa4faa2650522ff8f"
+    },
+    "replay": {
+      "status": "reverted",
+      "tx": "0xf74631d88985dafac9e40945cd114fa91093a1b9c8384282fa88954a99d4fab0"
+    },
+    "receiveVRS_noPrefix": {
+      "status": "reverted",
+      "tx": "0x34ac18e53e3670f6afef78bffb3129ba8ba500ab9d139095fc854dfe58e96ced"
+    },
+    "receiveBytes": {
+      "status": "success",
+      "tx": "0x72c1bc3d3ff5b6a0133aee7725dbccc2622aea085bcf5dba3d6410bfe27bcfd1"
+    },
+    "transferVRS": {
+      "status": "success",
+      "tx": "0xa28496d0efa39da1f1c4e3b78ddb205a85d098d71e9edafc98786ff93b480ed2"
+    },
+    "cancelAuthorization": {
+      "status": "success",
+      "tx": "0x0878d2cca1a8bc6109db13423c81b5d352b63a02a4947889d652137a6bd2fae7"
+    },
+    "execAfterCancel": {
+      "status": "reverted",
+      "tx": "0xade2374fa4ba6ae24e681ecae93a78eca924ddb0a1350cc4da742d186bce281f"
+    }
+  },
+  "g1d": {
+    "recipient": "0x7622f6A81FE778091eFD6F2a60f57c58d3041aB1",
+    "balanceBefore": "0",
+    "balanceAfter": "0.001",
+    "tx": "0x777e95ace6e7ba217f1836f22f131a84920a5cd7972606cc6bafd0fa2172da01",
+    "status": "success"
+  },
+  "g1e": {
+    "submitStatus": 200,
+    "submitResponse": "{\"message\":\"Smart-contract verification started\"}",
+    "is_verified": true,
+    "explorerUrl": "https://explorer-test.qday.info/address/0xcd35981d87029cc1820ab945418be59e9005d438?tab=contract"
+  },
+  "probeAddress": "0xcd35981d87029cc1820ab945418be59e9005d438",
+  "deployTx": "0xa39413eef7383402da3889da83e31cbf3a234b3b36a10829fac1db98e3466d24",
+  "seedUserTx": "0xe9aacd0e2dbcece3d57f4b22e2aa146598fd41c3aca990721b39ba7f3a526e5b"
+}
