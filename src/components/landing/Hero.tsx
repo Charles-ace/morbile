@@ -1,178 +1,170 @@
-"use client";
+import { ArrowRight } from "lucide-react";
+import { BeamLink } from "../ui/BeamLink";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowRight, CheckCircle2, ExternalLink, Fuel, ShieldCheck } from "lucide-react";
-import { ROUTER_ADDRESS, addressUrl, txUrl } from "@/lib/chain";
+const columns = [
+  { height: "h-[75%]", delay: "[animation-delay:0.1s]", edge: "border-r", mobile: false },
+  { height: "h-[65%]", delay: "[animation-delay:0.2s]", edge: "border-r", mobile: false },
+  { height: "h-[55%]", delay: "[animation-delay:0.3s]", edge: "border-r", mobile: false },
+  { height: "h-[45%]", delay: "[animation-delay:0.4s]", edge: "border-r md:border-none", mobile: true },
+  { height: "h-[55%]", delay: "[animation-delay:0.5s]", edge: "border-l", mobile: false },
+  { height: "h-[65%]", delay: "[animation-delay:0.6s]", edge: "border-l", mobile: false },
+  { height: "h-[75%]", delay: "[animation-delay:0.7s]", edge: "border-l", mobile: false },
+] as const;
 
-const FIRST_PROOF_TX = "0x2d46ffc5f42b790384899aa5364fda04f58e6397d585718acd173dd850a22717";
+const staticWord =
+  "inline-flex bg-gradient-to-b from-white via-white to-white/50 bg-clip-text text-transparent opacity-60";
+const easing = "transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]";
 
-interface StatusSnippet {
-  solverTusd8: string;
-  solverTqday: string;
-  seedingPaused: boolean;
+const leading = ["Refuel"] as const;
+const rolling = ["0-gas", "wallets"] as const;
+const trailing = ["with", "proof."] as const;
+
+function RollingWord({ word, offset }: { readonly word: string; readonly offset: number }) {
+  return (
+    <span className="inline-flex">
+      {Array.from(word).map((letter, index) => {
+        const delay = `${String((offset + index) * 25)}ms`;
+        return (
+          <span
+            key={index}
+            className="relative inline-block h-[1.3em] -mb-[0.18em] overflow-hidden align-baseline"
+          >
+            <span
+              data-char={letter}
+              style={{ transitionDelay: delay }}
+              className={`relative block h-full bg-gradient-to-b from-white via-white to-white/60 bg-clip-text text-transparent after:absolute after:left-0 after:top-full after:block after:h-full after:text-cyan-400 after:content-[attr(data-char)] group-hover:-translate-y-full ${easing}`}
+            >
+              {letter}
+            </span>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+const marks = ["Aevum", "tUSD8", "EIP-3009", "tQDAY", "Blockscout"] as const;
+
+function MarkRow({ hidden }: { readonly hidden: boolean }) {
+  return (
+    <ul aria-hidden={hidden} className="flex items-center">
+      {marks.map((mark) => (
+        <li key={mark} className="mx-8 flex items-center gap-2">
+          <span className="size-1.5 rounded-full bg-cyan-400/70" />
+          <span className="font-sans text-lg font-medium tracking-tight text-white">{mark}</span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function Hero() {
-  const [status, setStatus] = useState<StatusSnippet | null>(null);
-
-  useEffect(() => {
-    fetch("/api/status")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (d) setStatus(d);
-      })
-      .catch(() => {});
-  }, []);
-
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden border-b border-white/10 pb-20 pt-14 sm:pt-20 lg:pb-28 lg:pt-24"
+      className="fade-bottom-95 relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-hidden pt-32 md:pt-20"
     >
-      {/* Atmospheric Cyan Backdrop */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-32 left-1/2 h-[480px] w-[960px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.28),rgba(14,116,144,0.14)_48%,transparent_76%)] blur-2xl" />
+      {/* Hero Curtain (7-column architectural backdrop with deep cyan/teal glow) */}
+      <div aria-hidden="true" className="absolute inset-0 -z-20">
+        <div className="absolute left-1/2 top-[-12%] h-[85%] w-[125%] -translate-x-1/2 bg-[radial-gradient(ellipse_85%_65%_at_50%_0%,rgba(6,182,212,0.36),rgba(14,116,144,0.22)_42%,rgba(8,47,73,0.12)_68%,transparent_90%)]" />
+        <div className="absolute left-1/2 top-[8%] h-72 w-[42rem] -translate-x-1/2 rounded-full bg-cyan-500/20 blur-[140px]" />
+        <div className="grain absolute inset-0 opacity-20 mix-blend-overlay" />
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 grid h-full w-full grid-cols-1 md:grid-cols-7"
+      >
+        {columns.map((column, index) => (
+          <div
+            key={index}
+            className={`column-in relative h-full border-cyan-400/10 ${
+              column.mobile ? "" : "hidden md:block"
+            } ${column.edge} ${column.delay}`}
+          >
+            <div
+              className={`absolute bottom-0 left-0 right-0 border-t border-cyan-300/20 bg-black shadow-[0_-20px_60px_-10px_rgba(6,182,212,0.16)] ${column.height}`}
+            />
+          </div>
+        ))}
       </div>
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
-        {/* Left: Editorial Copy & Actions */}
-        <div className="lg:col-span-7">
-          <div className="enter mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-3.5 py-1.5">
-            <span className="size-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
-            <span className="font-mono text-[11px] font-medium tracking-wide text-cyan-200">
-              Aevum Testnet · Chain 44005 · Verified Router
-            </span>
-          </div>
+      {/* Centered Hero Copy (zero extra cards) */}
+      <div className="relative z-10 mx-auto my-24 max-w-5xl px-6 text-center">
+        <a
+          href="#release-gate"
+          className="enter edge edge-pill group mb-10 inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-white/10 to-white/0 px-3 py-1.5 backdrop-blur-xs transition-transform [animation-delay:0.8s] hover:scale-105"
+        >
+          <span className="flex size-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.6)] group-hover:animate-pulse" />
+          <span className="font-sans text-xs font-medium tracking-wide text-cyan-100/80 transition-colors group-hover:text-white">
+            Atomic EOA refuel · Live on Aevum Testnet
+          </span>
+          <ArrowRight
+            aria-hidden="true"
+            className="size-3 text-cyan-200/70 transition-transform group-hover:translate-x-0.5"
+          />
+        </a>
 
-          <h1
-            id="hero-title"
-            aria-label="Refuel 0-gas wallets with proof."
-            className="enter font-manrope text-4xl font-semibold leading-[1.1] tracking-tighter text-white [animation-delay:80ms] sm:text-6xl lg:text-7xl"
-          >
-            Refuel <span className="text-cyan-400">0-gas</span> wallets with proof.
-          </h1>
+        <h1
+          id="hero-title"
+          aria-label="Refuel 0-gas wallets with proof."
+          className="enter group mb-8 cursor-default font-manrope text-6xl font-medium leading-[1.15] tracking-tighter [animation-delay:1s] md:text-8xl"
+        >
+          <span aria-hidden="true" className="flex flex-wrap justify-center gap-x-[0.25em] gap-y-2">
+            {leading.map((word) => (
+              <span key={word} className={staticWord}>
+                {word}
+              </span>
+            ))}
+            {" "}
+            {rolling.map((word, idx) => (
+              <span key={word} className="inline-flex">
+                <RollingWord word={word} offset={idx * 6} />
+                {idx < rolling.length - 1 ? " " : ""}
+              </span>
+            ))}
+            {" "}
+            {trailing.map((word, idx) => (
+              <span key={word} className={staticWord}>
+                {word}{idx < trailing.length - 1 ? " " : ""}
+              </span>
+            ))}
+          </span>
+        </h1>
 
-          <p className="enter mt-6 max-w-2xl font-sans text-base leading-relaxed text-zinc-400 [animation-delay:140ms] sm:text-xl">
-            Hold tUSD8 on an ordinary EOA with zero tQDAY? Sign one off-chain EIP-3009 authorization
-            committing to your minimum payout. Any solver submits it to RefuelRouter and delivers
-            native gas in one atomic transaction.
-          </p>
+        <p className="enter mx-auto mb-12 max-w-3xl font-manrope text-xl font-medium leading-relaxed tracking-normal text-gray-400 [animation-delay:1.2s] md:text-2xl">
+          Morbile lets any EOA holding tUSD8 with zero tQDAY sign one gasless EIP-3009 message and
+          receive native gas in a single atomic transaction.
+        </p>
 
-          <div className="enter mt-8 flex flex-wrap items-center gap-4 [animation-delay:200ms]">
-            <Link
-              href="/app"
-              className="inline-flex items-center gap-2.5 rounded-xl bg-cyan-400 px-6 py-3.5 font-manrope text-sm font-semibold text-black transition-colors hover:bg-cyan-300"
-            >
-              Launch 2-Minute Demo
-              <ArrowRight className="size-4" />
-            </Link>
-            <a
-              href={addressUrl(ROUTER_ADDRESS) + "?tab=contract"}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-zinc-950/80 px-5 py-3.5 font-mono text-xs text-zinc-200 transition-colors hover:border-cyan-400/50 hover:text-white"
-            >
-              Inspect RefuelRouter
-              <ExternalLink className="size-3.5 text-cyan-300" />
-            </a>
-          </div>
-
-          {/* Measured Telemetry Row */}
-          <dl className="enter mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-8 [animation-delay:260ms]">
-            <div>
-              <dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                Fixed Quote
-              </dt>
-              <dd className="tabular-mono mt-1 font-mono text-sm font-semibold text-white sm:text-base">
-                0.40 : 0.02
-              </dd>
-            </div>
-            <div>
-              <dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                Transfers Funded
-              </dt>
-              <dd className="tabular-mono mt-1 font-mono text-sm font-semibold text-cyan-300 sm:text-base">
-                ~441 txs
-              </dd>
-            </div>
-            <div>
-              <dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                Admin Control
-              </dt>
-              <dd className="mt-1 font-mono text-sm font-semibold text-emerald-400 sm:text-base">
-                0 keys
-              </dd>
-            </div>
-          </dl>
+        <div className="enter mb-12 flex flex-col items-center justify-center gap-6 [animation-delay:1.4s] md:flex-row">
+          <BeamLink href="/app">Open Refuel Console</BeamLink>
         </div>
 
-        {/* Right: Atomic Settlement Blueprint Card */}
-        <div className="enter lg:col-span-5 [animation-delay:180ms]">
-          <div className="edge edge-bright rounded-3xl bg-zinc-950/90 p-6 shadow-2xl backdrop-blur-xl sm:p-7">
-            <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
-              <div className="flex items-center gap-2.5">
-                <div className="flex size-8 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
-                  <Fuel className="size-4" />
-                </div>
-                <div>
-                  <p className="font-manrope text-sm font-semibold text-white">
-                    Atomic Refuel Anatomy
-                  </p>
-                  <p className="font-mono text-[11px] text-zinc-500">1 tx · 0 custody</p>
-                </div>
-              </div>
-              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-emerald-300">
-                REAL
-              </span>
-            </div>
+        <div className="enter mb-20 mt-32 flex flex-col items-center gap-4 [animation-delay:1.6s]">
+          <p className="font-sans text-xs font-medium uppercase tracking-widest text-gray-400">
+            Built on
+          </p>
+          <a
+            href="#proof"
+            className="group inline-flex items-center gap-1 border-b border-transparent pb-0.5 font-sans text-sm text-gray-400 transition-all hover:border-white hover:text-white"
+          >
+            Read the proof
+            <ArrowRight
+              aria-hidden="true"
+              className="size-3.5 transition-transform group-hover:translate-x-1"
+            />
+          </a>
+        </div>
+      </div>
 
-            <ol className="space-y-3 font-mono text-xs">
-              <li className="rounded-2xl border border-white/10 bg-black/70 p-3.5">
-                <span className="text-[10px] uppercase tracking-wider text-zinc-500">
-                  01 · Signer EOA (0 tQDAY)
-                </span>
-                <p className="mt-1 text-zinc-200">
-                  Signs EIP-3009 ReceiveWithAuthorization(0.40 tUSD8)
-                </p>
-              </li>
-              <li className="rounded-2xl border border-cyan-500/25 bg-cyan-950/20 p-3.5">
-                <span className="text-[10px] uppercase tracking-wider text-cyan-400">
-                  02 · Nonce Commitment
-                </span>
-                <p className="mt-1 break-all text-cyan-100">
-                  keccak256(44005, router, user, 0.40, 0.02, salt)
-                </p>
-              </li>
-              <li className="rounded-2xl border border-emerald-500/25 bg-emerald-950/20 p-3.5">
-                <span className="flex items-center justify-between text-[10px] uppercase tracking-wider text-emerald-400">
-                  <span>03 · Atomic Settlement</span>
-                  <ShieldCheck className="size-3.5" />
-                </span>
-                <p className="mt-1 text-emerald-100">
-                  +0.02 tQDAY to EOA · +0.40 tUSD8 to solver
-                </p>
-              </li>
-            </ol>
-
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 font-mono text-[11px]">
-              <span className="text-zinc-400">
-                Float:{" "}
-                <strong className="text-white">
-                  {status ? `${status.solverTusd8} tUSD8` : "Loading..."}
-                </strong>
-              </span>
-              <a
-                href={txUrl(FIRST_PROOF_TX)}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-cyan-300 hover:text-cyan-200"
-              >
-                <CheckCircle2 className="size-3.5 text-emerald-400" />
-                First Proof {FIRST_PROOF_TX.slice(0, 8)}...
-                <ExternalLink className="size-3" />
-              </a>
-            </div>
+      {/* BuiltOn Marquee */}
+      <div className="enter relative z-20 mx-auto w-full max-w-6xl px-6 pb-12 [animation-delay:1.8s] md:pb-20">
+        <div className="marquee-host fade-sides inline-flex w-full flex-nowrap overflow-hidden opacity-40 grayscale transition-all duration-700 hover:grayscale-0">
+          <div className="marquee flex w-max items-center">
+            <MarkRow hidden={false} />
+            <MarkRow hidden />
+            <MarkRow hidden />
+            <MarkRow hidden />
           </div>
         </div>
       </div>
