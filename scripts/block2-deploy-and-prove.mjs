@@ -159,7 +159,7 @@ async function main() {
   }
   console.log('Verification result:', out.verification);
 
-  // 3. Ensure userAccount has >= 0.50 tUSD8 and 0 tQDAY
+  // 3. Ensure userAccount has >= 0.40 tUSD8 and 0 tQDAY
   const userTqdayBefore = await publicClient.getBalance({ address: userAccount.address });
   const userTusd8Before = await publicClient.readContract({
     address: TUSD8,
@@ -169,7 +169,7 @@ async function main() {
   });
   console.log('User before:', { tQDAY: formatEther(userTqdayBefore), tUSD8: formatUnits(userTusd8Before, 6) });
 
-  if (userTusd8Before < parseUnits('0.50', 6)) {
+  if (userTusd8Before < parseUnits('0.40', 6)) {
     const topupTx = await solverClient.writeContract({
       address: TUSD8,
       abi: tusd8Abi,

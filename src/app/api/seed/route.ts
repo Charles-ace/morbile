@@ -110,7 +110,10 @@ export async function POST(req: Request) {
     if (reservation) {
       await releaseSeedSlot(reservation).catch(() => undefined);
     }
-    const message = err instanceof Error ? err.message : "Seed failed";
-    return NextResponse.json({ error: message }, { status: 500 });
+    const raw = err instanceof Error ? err.message : "Seed failed";
+    const concise = raw.startsWith("Redis")
+      ? "SERVER POLICY: Temporary store error, please retry."
+      : raw.split("\n")[0].slice(0, 160);
+    return NextResponse.json({ error: concise }, { status: 500 });
   }
 }

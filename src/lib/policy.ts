@@ -6,7 +6,7 @@ const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_
 const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "";
 
 export const MAX_SEEDS_PER_IP_PER_HOUR = 2;
-export const MAX_DAILY_SEED_RAW = 2_000_000n; // 2.00 tUSD8 per day (5 demos/day)
+export const MAX_DAILY_SEED_RAW = 8_000_000n; // 8.00 tUSD8 per day (20 demos/day)
 export const MAX_REFUELS_PER_ADDRESS_PER_HOUR = 10;
 
 const WINDOW_SEC = 3600;

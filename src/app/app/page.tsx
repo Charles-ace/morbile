@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   AlertOctagon,
   ArrowRight,
@@ -143,6 +143,7 @@ export default function AppPage() {
 
   const [busy, setBusy] = useState<"seed" | "refuel" | "refresh" | "cheat" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const inFlightRef = useRef(false);
 
   const fetchStatus = useCallback(async () => {
     const res = await fetch("/api/status");
@@ -198,7 +199,8 @@ export default function AppPage() {
   };
 
   const handleSeed = async () => {
-    if (!wallet) return;
+    if (!wallet || inFlightRef.current || busy !== null) return;
+    inFlightRef.current = true;
     setError(null);
     setBusy("seed");
     try {
@@ -207,8 +209,18 @@ export default function AppPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ address: wallet.address }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Seed request failed");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const msg =
+          typeof data?.error === "string" && data.error.trim()
+            ? data.error
+            : res.status === 429
+              ? "SERVER POLICY: Seed rate limit reached. Please try again later."
+              : res.status === 503 || data?.seedingPaused
+                ? "Demo seeding is temporarily paused due to low solver float."
+                : `Seed request failed (HTTP ${res.status}).`;
+        throw new Error(msg);
+      }
       setSeedTx({
         txHash: data.txHash,
         explorerUrl: data.explorerUrl,
@@ -219,18 +231,31 @@ export default function AppPage() {
       setError(e instanceof Error ? e.message : "Seed failed");
       await fetchStatus();
     } finally {
+      inFlightRef.current = false;
       setBusy(null);
     }
   };
 
   const handleRefuel = async () => {
-    if (!wallet) return;
+    if (!wallet || inFlightRef.current || busy !== null) return;
+    inFlightRef.current = true;
     setError(null);
     setBusy("refuel");
     try {
-      const quoteRes = await fetch("/api/quote");
-      const quote = await quoteRes.json();
-      if (!quoteRes.ok) throw new Error(quote.error || "Failed to fetch quote");
+      let quoteRes = await fetch("/api/quote", { cache: "no-store" });
+      let quote = await quoteRes.json().catch(() => ({}));
+      if (!quoteRes.ok || !quote?.validBefore) {
+        throw new Error(quote?.error || `Failed to fetch quote (HTTP ${quoteRes.status}).`);
+      }
+
+      const nowSec = Math.floor(Date.now() / 1000);
+      if (Number(quote.validBefore) <= nowSec + 30) {
+        quoteRes = await fetch("/api/quote", { cache: "no-store" });
+        quote = await quoteRes.json().catch(() => ({}));
+        if (!quoteRes.ok || Number(quote.validBefore) <= Math.floor(Date.now() / 1000)) {
+          throw new Error("Quote expired. Please retry.");
+        }
+      }
 
       const account = privateKeyToAccount(wallet.privateKey);
       const tusd8In = BigInt(quote.tusd8In);
@@ -275,8 +300,14 @@ export default function AppPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = await refuelRes.json();
-      if (!refuelRes.ok) throw new Error(data.error || "Refuel failed");
+      const data = await refuelRes.json().catch(() => ({}));
+      if (!refuelRes.ok) {
+        const msg =
+          typeof data?.error === "string" && data.error.trim()
+            ? data.error
+            : `Refuel failed (HTTP ${refuelRes.status}).`;
+        throw new Error(msg);
+      }
 
       setRefuelTx({
         txHash: data.txHash,
@@ -287,11 +318,14 @@ export default function AppPage() {
     } catch (e) {
       setError(e instanceof Error ? e.message : "Refuel failed");
     } finally {
+      inFlightRef.current = false;
       setBusy(null);
     }
   };
 
   const handleCheat = async (mode: string) => {
+    if (inFlightRef.current || busy !== null) return;
+    inFlightRef.current = true;
     setError(null);
     setBusy("cheat");
     try {
@@ -300,12 +334,13 @@ export default function AppPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mode, payload: lastPayload }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Cheat simulation failed");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error || `Cheat simulation failed (HTTP ${res.status}).`);
       setCheatResult(data);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Cheat check failed");
     } finally {
+      inFlightRef.current = false;
       setBusy(null);
     }
   };
@@ -333,7 +368,7 @@ export default function AppPage() {
           <a
             href={addressUrl(ROUTER_ADDRESS) + "?tab=contract"}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-white/10 bg-zinc-900 px-4 py-2 font-mono text-xs text-cyan-300 transition-colors hover:border-cyan-400/40"
           >
             Router {ROUTER_ADDRESS.slice(0, 8)}...{ROUTER_ADDRESS.slice(-6)}
@@ -386,7 +421,7 @@ export default function AppPage() {
             <a
               href={status.recordedRunUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 px-3 py-1.5 text-amber-200 hover:bg-amber-500/20"
             >
               Recorded Refuel Run
@@ -397,7 +432,7 @@ export default function AppPage() {
                 key={key}
                 href={url}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-zinc-900 px-3 py-1.5 text-cyan-300 hover:border-cyan-400/40"
               >
                 {key}
@@ -498,7 +533,7 @@ export default function AppPage() {
               after refueling.
             </p>
             <div className="flex flex-wrap items-center gap-4">
-              <PrimaryButton pending={busy === "seed"} onClick={handleSeed}>
+              <PrimaryButton pending={busy === "seed"} disabled={busy !== null} onClick={handleSeed}>
                 {busy === "seed" ? (
                   <>
                     <Loader2 className="size-4 animate-spin" />
@@ -543,7 +578,7 @@ export default function AppPage() {
             </p>
             <PrimaryButton
               pending={busy === "refuel"}
-              disabled={Number(balances.tUSD8) < 0.4}
+              disabled={busy !== null || Number(balances.tUSD8) < 0.4}
               onClick={handleRefuel}
             >
               {busy === "refuel" ? (

@@ -51,7 +51,18 @@ export async function POST(req: Request) {
       );
     }
 
-    const policy = await checkAndRecordRefuel(user);
+    let policy: { ok: true } | { ok: false; reason: string };
+    try {
+      policy = await checkAndRecordRefuel(user);
+    } catch {
+      return NextResponse.json(
+        {
+          error: "SERVER POLICY: Temporary store error, please retry.",
+          tag: "SERVER POLICY",
+        },
+        { status: 503 }
+      );
+    }
     if (!policy.ok) {
       return NextResponse.json({ error: policy.reason, tag: "SERVER POLICY" }, { status: 429 });
     }

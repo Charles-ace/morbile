@@ -1,5 +1,29 @@
 NOTICE
 
 Morbile includes UI layout structure, visual styling primitives, and frontend components
-adapted from Enoch208/selo (https://github.com/Enoch208/selo, created 2026-09-27)
-by Enoch208, used with written permission from the author.
+adapted from Enoch208/selo (https://github.com/Enoch208/selo, created 2026-09-27, no LICENSE
+file in upstream repository) by Enoch208, used with written permission from the author.
+
+The Enoch208/selo-derived paths in this repository (3,066 lines total) are:
+- src/app/globals.css
+- src/app/layout.tsx
+- src/app/page.tsx
+- src/app/app/page.tsx (stepped console layout adapted from selo /test; wired to Morbile live API)
+- src/components/chrome/DotField.tsx
+- src/components/chrome/DotFieldCanvas.tsx
+- src/components/chrome/ScrollRevealProvider.tsx
+- src/components/chrome/SiteFooter.tsx
+- src/components/chrome/SiteNav.tsx
+- src/components/chrome/TopBlur.tsx
+- src/components/landing/Checks.tsx
+- src/components/landing/ClosingCta.tsx
+- src/components/landing/Hero.tsx
+- src/components/landing/HowItWorks.tsx
+- src/components/landing/Proof.tsx
+- src/components/landing/ReleaseGate.tsx
+- src/components/ui/BeamLink.tsx
+- src/components/ui/PrimaryButton.tsx
+- src/components/ui/SpinBorderLink.tsx
+- src/lib/use-scroll-reveal.ts
+- src/styles/effects.css
+- src/styles/motion.css

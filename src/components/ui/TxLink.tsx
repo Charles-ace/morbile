@@ -6,7 +6,7 @@ export function TxLink({ txId, label }: { readonly txId: string; readonly label?
     <a
       href={txUrl(txId)}
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
       className="group inline-flex items-center gap-1.5 font-mono text-xs text-zinc-300 transition-colors hover:text-cyan-300"
     >
       <span>{label ?? `${txId.slice(0, 10)}...${txId.slice(-6)}`}</span>

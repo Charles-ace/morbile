@@ -78,14 +78,16 @@ Compiled with `solc 0.8.24`, `evmVersion = shanghai`. No owner, no admin, no upg
 
 - **On-chain Blockscout sweep (2026-12-09)**: `node g1b-sweep.mjs` scanned `575` verified smart contracts on `https://explorer-test.qday.info` (`g1b-sweep-results.json`, search terms: `refuel`, `gas`, `topup`, `swap`, `relay`, `sponsor`, `receiveWithAuthorization`, `paymaster`, `poison`, `validAfter`, `cancelAuthorization`, `transferWithAuthorization`, `entrypoint`, `permit`) and found none among `575` verified contracts on `2026-12-09` that swap `tUSD8` for native `tQDAY` or deliver native gas for a signed authorization.
 - **GitHub & DoraHacks check (2026-12-09)**: `node scripts/collision-search.mjs` (`collision-check-2026-12-09.json`) found `0` repos for `"refuel aevum"`, `1` adjacent checkout repo for `"tUSD8 tQDAY"` (`rozetkaaaa/aevum-payflow`, invoice/escrow checkout), and `1` shop checkout repo for `"gas aevum"` (`KumailQazi/dukaan-pay-aevum`).
-- **Deep GitHub Solidity & prior-art check (2026-12-10)**: `node scripts/deep-collision-check.mjs` (`deep-collision-2026-12-10.json`) scanned `130` unique GitHub repositories (`66` Solidity repositories) from `"refuel aevum"` and `"tUSD8 tQDAY"` code searches for contracts containing both `receiveWithAuthorization`/`transferWithAuthorization` and native `msg.value` transfers (`shortlist: 0`), and inspected `gasrescue/gasrescue-contracts` (Ethereum/Base/Arbitrum Uniswap V3 gasless swap relay, not Aevum) and `chase-manning/hype-fuel` (HyperEVM chain `999` `USDC` to `HYPE` refuel via HyperCore precompiles and UUPS proxy, not Aevum). On `2026-12-10`, we checked `575` verified Blockscout contracts on Aevum and `130` unique GitHub repositories (`66` with Solidity contracts), plus `gasrescue/gasrescue-contracts` and `chase-manning/hype-fuel`, finding no Aevum `tUSD8`-to-`tQDAY` refuel contract; the DoraHacks Aevum Builder Challenge #1 Builds tab could not be listed automatically because it returned `HTTP 405` behind an anti-bot verification gate.
+- **Deep GitHub Solidity & prior-art check (2026-12-10)**: `node scripts/deep-collision-check.mjs` (`deep-collision-2026-12-10.json`) scanned `130` unique GitHub repositories (`66` Solidity repositories) from `"refuel aevum"` and `"tUSD8 tQDAY"` code searches for contracts containing both `receiveWithAuthorization`/`transferWithAuthorization` and native `msg.value` transfers (`shortlist: 0`), and inspected `gasrescue/gasrescue-contracts` (Ethereum/Base/Arbitrum Uniswap V3 gasless swap relay, not Aevum) and `chase-manning/hype-fuel` (HyperEVM chain `999` `USDC` to `HYPE` refuel via HyperCore precompiles and UUPS proxy, not Aevum). Broader GitHub code queries (`"qday receiveWithAuthorization"` = `127` hits, `"44005 gasless"` = `385` hits, `"0x456569838f1d43009A91ebA4263147Afd7233483"` = `639` hits) had top results sampled; on Blockscout (`2,648` total contracts, `623` verified), `2,025` contracts are unverified and cannot be ABI-inspected. On `2026-12-10`, the DoraHacks Aevum Builder Challenge #1 Builds tab (`https://dorahacks.io/hackathon/aevum-builder-challenge-1/buidl`) returned `HTTP 405` to automated Playwright checks, so it was manually inspected in-browser by the author on `2026-12-10` with `0` gas, refuel, or paymaster collisions found.
+- **Naming check (2026-12-10)**: A web sweep for `"Morbile"` returned `0` hits across crypto, web3, DeFi, and blockchain projects, npm, PyPI, GitHub, CoinGecko, and DeFiLlama (USPTO and WIPO trademark registries were not formally queried).
 
 ## Honest Limits
 
 1. `tQDAY` is a free testnet gas token with no market price; refueling becomes economically necessary on mainnet where gas has real cost.
 2. The exchange rate is a `FIXED QUOTE`, not a live oracle feed (Aevum Testnet has no price oracle).
 3. The hosted solver API is a centralized convenience endpoint for the demo, while `RefuelRouter` itself is completely permissionless so anyone can run a competing solver.
-4. Rate limits, per-IP caps, daily caps, and solver float checks in `src/lib/policy.ts` are `SERVER POLICY`, not on-chain rules.
+4. Rate limits, per-IP caps (`2/hour`), daily caps (`8.00 tUSD8/day`, `20` seeds), and solver float checks in `src/lib/policy.ts` are `SERVER POLICY`, not on-chain rules. The `/app` "Try to cheat" buttons run a live `eth_call` RPC simulation against the deployed `RefuelRouter` paired with links to the captured mined reverted transactions (`E1` to `E4`).
+5. **Intentional Section 5 deviation (`SERVER POLICY` persistence)**: Section 5 excludes external dependencies outside Aevum RPC and Blockscout. We added Upstash Redis REST (`KV_REST_API_URL` / `UPSTASH_REDIS_REST_URL`) solely so demo `/api/seed` and `/api/refuel` rate limits persist across serverless Vercel instances; `RefuelRouter` and direct on-chain refuels have zero external dependencies.
 
 ## Environment Variables
 
@@ -119,13 +121,34 @@ npm run start
 MORBILE_API_URL=http://localhost:3000 node scripts/agent-refuel.mjs
 ```
 
-## Transaction Ledger & Test Matrix
+## Transaction Ledger, Test Matrix & REAL vs MOCKED Tags
 
-See [EVIDENCE.md](./EVIDENCE.md) for the complete list of live transaction hashes, decoded revert reasons, and Blockscout links, and [REAL_VS_MOCKED.md](./REAL_VS_MOCKED.md) for component classification.
+`test/refuel.test.mjs` runs **8 tests in 1 suite** on a **LOCAL EVM** (`ganache` with `hardfork: 'shanghai'` and `MockTUSD8`), separate from the live Aevum 44005 transaction proofs below:
+
+| Suite / Check | Local (`test/refuel.test.mjs`) | Live Aevum 44005 Proof |
+|---|---|---|
+| Happy path (`0 tQDAY -> 0.02 tQDAY`) | PASS (`LOCAL EVM`) | `0x2d46ffc5f42b790384899aa5364fda04f58e6397d585718acd173dd850a22717` (`REAL`) |
+| E1 solver underpays (`UnderDelivered`) | PASS (`LOCAL EVM`) | `0x362b563a5c11afce112043604877992dbbcb81f5dc1e80ec8825218d6cd93674` (`REAL`) |
+| E2 replayed authorization | PASS (`LOCAL EVM`) | `0x7eb11d899cfc3ebb71f9a79164ce2f85f7cbf029753a27373200bb00f0962c19` (`REAL`) |
+| E3 expired / not-yet-valid authorization | PASS (`LOCAL EVM`) | `0x84a5755a6184bafa32220d4d844d0a48949dfa964b5318b33af9fddff5ece565` (`REAL`) |
+| E4 tampered amount, recipient, or min | PASS (`LOCAL EVM`) | `0x46453b0affea655f8341e7f7e77089aeee6ff4d3fae2beaa531ff22948002f93` (`REAL`) |
+| E5 `tusd8In > MAX_IN` (`ExceedsMaxIn`) | PASS (`LOCAL EVM`) | `0xe5c4641500f41bb00c84e31bb2ee044febe6eb27f43b10e26cf034f438fa54ef` (`REAL`) |
+| E6 router `0 tUSD8` / `0 tQDAY` invariant | PASS (`LOCAL EVM`) | `0x0` / `0x0` observed on `0x519bd42d109bc963383d6e25a9005d73a589c132` (`REAL`) |
+| E7 no admin functions in ABI | PASS (`LOCAL EVM`) | Verified ABI: `MAX_IN()`, `TUSD8()`, `refuel(...)` (`REAL`) |
+
+Component tags (see [REAL_VS_MOCKED.md](./REAL_VS_MOCKED.md) and [EVIDENCE.md](./EVIDENCE.md) for full details):
+- `RefuelRouter` contract: **REAL**
+- `tUSD8` authorization (EIP-3009): **REAL**
+- Solver service & transactions: **REAL**
+- Solver `tQDAY` float: **REAL, testnet tokens**
+- Exchange rate (`0.40 tUSD8 : 0.02 tQDAY`): **FIXED QUOTE**
+- Demo wallet seeding (`0.40 tUSD8`): **SEEDED**
+- Agent demo (`scripts/agent-refuel.mjs`): **SCRIPT**
+- Rate limits & float guard: **SERVER POLICY**
 
 ## Prior Work
 
-The landing page structure and `/app` stepped console UI were adapted from [`Enoch208/selo`](https://github.com/Enoch208/selo) (created `2026-09-27`, prior to the Aevum Builder Challenge window) with written permission from the author. See [NOTICE](./NOTICE). All smart contracts (`RefuelRouter.sol`), solver API routes, tests, and Aevum integration code were written inside the challenge build window.
+100% of `RefuelRouter.sol`, the solver API routes, EIP-3009 signing/verification logic, unit tests, and deployment/probe scripts were written during the Dec 5 to Dec 10, 2026 build window. The Next.js UI shell (`/`, `/app`, and chrome/landing styling) was adapted from [`Enoch208/selo`](https://github.com/Enoch208/selo) (created `2026-09-27`, prior to the challenge window) with written permission from the author. See [NOTICE](./NOTICE) and [LICENSE](./LICENSE) for exact file scoping.
 
 ## Appendix: Observed Aevum Field Notes
 
