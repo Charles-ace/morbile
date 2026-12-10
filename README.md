@@ -78,6 +78,7 @@ Compiled with `solc 0.8.24`, `evmVersion = shanghai`. No owner, no admin, no upg
 
 - **On-chain Blockscout sweep (2026-12-09)**: `node g1b-sweep.mjs` scanned `575` verified smart contracts on `https://explorer-test.qday.info` (`g1b-sweep-results.json`, search terms: `refuel`, `gas`, `topup`, `swap`, `relay`, `sponsor`, `receiveWithAuthorization`, `paymaster`, `poison`, `validAfter`, `cancelAuthorization`, `transferWithAuthorization`, `entrypoint`, `permit`) and found none among `575` verified contracts on `2026-12-09` that swap `tUSD8` for native `tQDAY` or deliver native gas for a signed authorization.
 - **GitHub & DoraHacks check (2026-12-09)**: `node scripts/collision-search.mjs` (`collision-check-2026-12-09.json`) found `0` repos for `"refuel aevum"`, `1` adjacent checkout repo for `"tUSD8 tQDAY"` (`rozetkaaaa/aevum-payflow`, invoice/escrow checkout), and `1` shop checkout repo for `"gas aevum"` (`KumailQazi/dukaan-pay-aevum`).
+- **Deep GitHub Solidity & prior-art check (2026-12-10)**: `node scripts/deep-collision-check.mjs` (`deep-collision-2026-12-10.json`) scanned `130` unique GitHub repositories (`66` Solidity repositories) from `"refuel aevum"` and `"tUSD8 tQDAY"` code searches for contracts containing both `receiveWithAuthorization`/`transferWithAuthorization` and native `msg.value` transfers (`shortlist: 0`), and inspected `gasrescue/gasrescue-contracts` (Ethereum/Base/Arbitrum Uniswap V3 gasless swap relay, not Aevum) and `chase-manning/hype-fuel` (HyperEVM chain `999` `USDC` to `HYPE` refuel via HyperCore precompiles and UUPS proxy, not Aevum). On `2026-12-10`, we checked `575` verified Blockscout contracts on Aevum and `130` unique GitHub repositories (`66` with Solidity contracts), plus `gasrescue/gasrescue-contracts` and `chase-manning/hype-fuel`, finding no Aevum `tUSD8`-to-`tQDAY` refuel contract; the DoraHacks Aevum Builder Challenge #1 Builds tab could not be listed automatically because it returned `HTTP 405` behind an anti-bot verification gate.
 
 ## Honest Limits
 
@@ -121,6 +122,10 @@ MORBILE_API_URL=http://localhost:3000 node scripts/agent-refuel.mjs
 ## Transaction Ledger & Test Matrix
 
 See [EVIDENCE.md](./EVIDENCE.md) for the complete list of live transaction hashes, decoded revert reasons, and Blockscout links, and [REAL_VS_MOCKED.md](./REAL_VS_MOCKED.md) for component classification.
+
+## Prior Work
+
+The landing page structure and `/app` stepped console UI were adapted from [`Enoch208/selo`](https://github.com/Enoch208/selo) (created `2026-09-27`, prior to the Aevum Builder Challenge window) with written permission from the author. See [NOTICE](./NOTICE). All smart contracts (`RefuelRouter.sol`), solver API routes, tests, and Aevum integration code were written inside the challenge build window.
 
 ## Appendix: Observed Aevum Field Notes
 
